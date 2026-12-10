@@ -67,7 +67,7 @@
 /* ---------- Curseur liquide (segerman.dev) ---------- */
 .fluid-blobs{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:70}
 .fluid-scene{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:5}
-.has-fluid .project__media img,.has-fluid .project__media video{opacity:0}
+.has-fluid .project.has-tex .project__media img,.has-fluid .project.has-tex .project__media video{opacity:0}
 
 /* Flou de l'image de fond (cache le manque de définition). Réglez --bg-blur : 0px = net */
 :root{--bg-blur:14px}

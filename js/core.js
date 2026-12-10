@@ -28,7 +28,7 @@
   const pad = (n) => String(n).padStart(2, '0');
 
   /* ---------- Shell : header, nav, menu mobile, curseur, loader, transition ---------- */
-  const firstLoad = !sessionStorage.getItem('pv-loaded');
+  const firstLoad = false; // animation d'intro (loader) désactivée
   const arrival = sessionStorage.getItem('pv-transition'); // 'white' | 'work' | null
   sessionStorage.removeItem('pv-transition');
 
@@ -323,6 +323,7 @@
   /* ---------- Démarrage ---------- */
   const start = () => {
     if (firstLoad) return runLoader();
+    if (!arrival) { reveal(); return; } // arrivée directe sur le site : affichage immédiat
     if (arrival === 'work') { reveal(); return; } // arrivée depuis la home : l'image plein écran fait le raccord
     fitWhiteInto($('[data-transition-target]'), $('[data-transition-target-inner]'));
   };

@@ -6,14 +6,14 @@ const CMS = 'https://www.paolovendramini.com/cms/uploads/';
 const img = (f) => CMS + f + '?format=webp';
 
 window.PV_DATA = {
-  categories: ['Strategy', 'Branding', 'Pack', 'Poster', 'Typography'],
+  categories: ['Strategy', 'Branding', 'Pack', 'Poster', 'Typography', 'Editorial Design', 'Social Media'],
 
   // bg = média plein écran du slider · cover = vignette au centre du panneau
   // Projets affichés : un clic sur le rectangle blanc ouvre leur landing (work.html?p=slug)
   // color = couleur du curseur pour ce projet (tirée de son image de fond)
   projects: [
     { slug: 'vogue', color: '#e6cfab', title: 'VOGUE', counter: '2025', categories: ['Poster', 'Typography'], bg: 'img/vogue.jpg', cover: 'img/vogue.jpg' },
-    { slug: 'nu3', color: '#306ab3', title: 'nu3 — Balance your health', categories: ['Strategy', 'Branding', 'Pack'], bg: img('1080_765c6ad057.jpg'), cover: img('nu_cover_22fdcf2191.jpg') },
+    { slug: 'buly', color: '#306ab3', title: 'Officine Universelle Buly', counter: '2026', categories: ['Editorial Design', 'Social Media'], bg: img('1080_765c6ad057.jpg'), cover: img('nu_cover_22fdcf2191.jpg') }, // image à remplacer
     { slug: 'la-viarte', color: '#d74424', title: 'La Viarte — Redefine Wine', categories: ['Strategy', 'Branding', 'Pack'], bg: img('THUMB_LA_VIARTE_f4243002c3.png'), cover: img('THUMB_LA_VIARTE_f4243002c3.png'),
       video: 'https://player.vimeo.com/progressive_redirect/download/1114888012/rendition/1080p/viarte_loop%20%281080p%29.mp4?loc=external&signature=3fa559f34e2ccd9911be71ce0a661217306071d7b196bfd689bbd175b6ab61ec' },
     { slug: 'liende-collection', color: '#d7b18f', title: 'Liende Collection', categories: ['Branding', 'Pack'], bg: img('THUMB_LIENDE_COLLECTION_6c25917170.png'), cover: img('10_4d004088be.jpg') },
@@ -107,6 +107,20 @@ window.PV_DATA = {
         "behance24_d6aca74aa3.jpg",
         "behance11_271b1b2cf2.jpg",
         "claim_exp_25401b3c0c.jpg"
+      ]
+    },
+    "buly": {
+      "kicker": "Editorial / social media",
+      "field": "Beauty",
+      "year": "2026",
+      "intro": "Editorial design and social media content for Officine Universelle Buly.",
+      "about": "Texte à compléter : présentez ici le projet, le contexte et votre rôle.",
+      "outputs": [
+        "Editorial Design",
+        "Social Media"
+      ],
+      "gallery": [
+        "nu_cover_22fdcf2191.jpg"
       ]
     },
     "nu3": {

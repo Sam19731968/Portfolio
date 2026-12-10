@@ -154,7 +154,7 @@ window.PVFluid = (() => {
           gl.generateMipmap(gl.TEXTURE_2D);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
           textures[p.slug] = { tex, w: img.naturalWidth, h: img.naturalHeight };
-          document.documentElement.classList.add('has-fluid'); // on cache les <img> DOM, le canvas prend le relais
+          document.documentElement.classList.add('has-fluid');
         } catch (e) { /* image d'un autre domaine sans CORS : on garde les images DOM */ }
       };
       img.src = p.bg;
@@ -195,6 +195,7 @@ window.PVFluid = (() => {
     const visible = () => {
       const out = [];
       for (const el of document.querySelectorAll('.project')) {
+        el.classList.toggle('has-tex', !!textures[el.dataset.project]); // l'<img> n'est masquée que si le canvas la dessine
         const r = el.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight) continue;
         const media = el.querySelector('img, video'); const t = textures[el.dataset.project]; if (!media || !t) continue;
         const m = media.getBoundingClientRect();
@@ -205,6 +206,7 @@ window.PVFluid = (() => {
     };
 
     return () => {
+      if (!canvas.isConnected) { const h = document.querySelector('#slider'); if (!h) return; h.prepend(canvas); } // le slider a pu être reconstruit
       step(1 / 60);
       const S = P.scene; gl.useProgram(S.p);
       const v = visible();
