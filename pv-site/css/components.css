@@ -1,0 +1,126 @@
+/* =========================================================
+   COMPOSANTS GLOBAUX — logo, header, nav, menu mobile, curseur,
+   loader, transition de page, liens animés, textes masqués
+   ========================================================= */
+
+/* ---------- Logo  P — V  →  PAOLO VENDRAMINI au survol ---------- */
+.logo{align-items:center;display:flex;gap:.25lh}
+.logo__dash{background-color:#fff;display:inline-flex;height:.2lh;width:1.34lh;transform-origin:center;
+  transition:width 1s var(--ease-expo)}
+.logo.is-hover .logo__dash{width:0}
+.logo__char{display:flex;height:1em;overflow:hidden}
+.logo__word{display:flex}
+.logo__char__mask{display:flex;overflow:clip;width:0;transition:width 1s var(--ease-expo)}
+.logo.is-hover .logo__char__mask{transition-duration:1s}
+.logo:not(.is-hover) .logo__char__mask{transition-duration:2s}
+.logo__char__el{position:relative}
+.logo__char__el[data-index]{transform:translateY(100%);transition:transform .5s var(--ease-expo) calc(var(--index)*15ms)}
+.logo.is-hover .logo__char__el[data-index]{transform:translateY(0);transition:transform .5s var(--ease-expo) calc(var(--index)*25ms + .25s)}
+
+/* ---------- Header ---------- */
+.header{color:#fff;display:flex;font-size:1.6rem;justify-content:space-between;left:0;top:0;line-height:100%;
+  mix-blend-mode:difference;pointer-events:none;position:fixed;width:100%;z-index:50;
+  transform:translateY(-100%);transition:transform 1s var(--ease-expo) .5s}
+.header.is-visible{transform:translateY(0)}
+.header-link{display:block;padding:var(--offset);pointer-events:all;width:fit-content;cursor:pointer}
+.header-toggle-wrap{display:flex;height:1em;overflow:clip}
+.header-toggle{display:flex;flex-direction:column;height:1em;position:relative;transition:transform 1s var(--ease-expo)}
+.is-open .header-toggle{transform:translateY(-100%)}
+@media screen and (min-width:960px){.header .header-menu{display:none}}
+@media screen and (max-width:959.8px){
+  body:has(#slider.is-holded) .header{transform:translateY(-100%);transition:transform 1s var(--ease-expo)}
+}
+
+/* ---------- Lien "roll" (le texte monte, un double arrive par dessous) ---------- */
+.link{cursor:pointer;display:inline-flex;line-height:100%;padding-bottom:.1em;position:relative;width:fit-content;clip-path:inset(0 0 -5% 0)}
+.link .line{display:inline-flex;line-height:100%;position:relative;width:100%;transition:transform 1s var(--ease-expo)}
+.link .line::after{bottom:-120%;content:attr(data-label);left:0;position:absolute}
+.link:hover .line,a:hover > .link .line{transform:translateY(-120%)}
+
+/* ---------- Nav fixe bas-gauche (desktop) ---------- */
+.nav{color:#fff;display:flex;gap:.85lh;mix-blend-mode:difference;position:fixed;bottom:var(--offset);left:var(--offset);z-index:40}
+.nav ul{display:flex;flex-direction:column;gap:.25lh}
+.nav__link{clip-path:inset(0 0 0 -50%);position:relative}
+.nav__link a{align-items:center;display:flex;position:relative}
+.nav__link a.is-active::before{background:#fff;border-radius:100%;content:"";display:flex;height:.5lh;width:.5lh;left:-1lh;position:absolute}
+.nav__link__item{transform:translate3d(0,100%,0);transition:transform 1s var(--ease-expo) calc(var(--index)*.1s)}
+.nav.nav--visible .nav__link__item{transform:translateZ(0)}
+@media screen and (max-width:959.8px){.nav{display:none}}
+
+/* ---------- Menu mobile (rideau blanc qui s'ouvre de gauche à droite) ---------- */
+.mobile-menu{backdrop-filter:blur(0);background:transparent;height:var(--height);pointer-events:none;position:fixed;top:0;left:0;width:100vw;z-index:40;
+  transition:background 1s var(--ease-expo),backdrop-filter 1s var(--ease-expo)}
+.mobile-menu.is-open{backdrop-filter:blur(2rem);background:#0003;pointer-events:all}
+.mobile-menu__inner{background:var(--c-text-alt);color:var(--c-text);clip-path:inset(0 100% 0 0);display:flex;flex-direction:column;justify-content:space-between;
+  height:100dvh;padding-top:calc(var(--offset-double)*4);width:100vw;transition:clip-path 1s var(--ease-expo)}
+.mobile-menu.is-open .mobile-menu__inner{clip-path:inset(0)}
+.mobile-menu__links{padding:0 var(--offset)}
+.mobile-menu .nav__link{display:flex;overflow:clip}
+.mobile-menu .nav__link__item{display:flex;transform:translateY(100%);transition:transform 1s var(--ease-expo)}
+.mobile-menu.is-open .nav__link__item{transform:translateY(0);transition:transform 1s var(--ease-expo) calc(var(--index)*.1s + .2s)}
+.mobile-menu__footer{display:flex;justify-content:space-between}
+.mobile-menu__footer a{display:flex;overflow:clip}
+.mobile-menu__footer__item{display:flex;padding:var(--offset);transform:translateY(100%);transition:transform 1s var(--ease-expo) calc(var(--index)*.1s)}
+.mobile-menu.is-open .mobile-menu__footer__item{transform:translateY(0);transition:transform 1s var(--ease-expo) calc(var(--index)*.1s + .5s)}
+@media screen and (min-width:960px){.mobile-menu{display:none}}
+
+/* ---------- Curseur liquide (segerman.dev) ---------- */
+.fluid-blobs{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:70}
+.fluid-scene{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:5}
+.has-fluid .project__media img,.has-fluid .project__media video{opacity:0}
+
+/* Flou de l'image de fond (cache le manque de définition). Réglez --bg-blur : 0px = net */
+:root{--bg-blur:14px}
+.fluid-scene{filter:blur(var(--bg-blur));scale:1.08}
+.project__media img,.project__media video{filter:blur(var(--bg-blur));scale:1.08}
+/* Curseur flèche personnalisé (pointe = point actif) */
+html,body,a,button,[data-cursor-action]{cursor:url("../img/cursor.svg") 3 2,auto}
+@media (hover:none){.fluid-blobs,.fluid-scene{display:none}}
+
+/* ---------- Textes masqués (loader) ---------- */
+.text-mask{clip-path:inset(0)}
+.text-mask > .text{display:flex;transform:translateY(100%)}
+
+/* ---------- Loader (premier chargement) ---------- */
+#app-loader{align-items:center;backdrop-filter:blur(1rem);background:#000;color:#fff;display:flex;justify-content:center;
+  height:100vh;width:100vw;left:0;top:0;position:fixed;overflow:hidden;pointer-events:none;z-index:30}
+.app-loader__inner{align-items:center;display:flex;gap:2lh;width:var(--col-4)}
+@media screen and (min-width:960px){.app-loader__inner{width:var(--col-6)}}
+@media screen and (min-width:1280px){.app-loader__inner{width:var(--col-7)}}
+.app-loader___middle{align-items:center;display:flex;flex-direction:column;gap:1lh;justify-content:center;width:100%}
+.app-loader__middle__top{display:flex;justify-content:space-between;width:100%}
+.app-loader__progressWrap{height:1.2lh;position:relative;width:100%}
+.app-loader__progress{background:#fff;height:1.2lh;width:100%;left:0;top:0;position:absolute;opacity:0;transform-origin:left}
+
+/* ---------- Transition entre pages (calque blanc) ---------- */
+#transition{background:#fff;clip-path:inset(0);height:100vh;width:100vw;left:0;top:0;position:fixed;pointer-events:none;visibility:hidden;z-index:45}
+#app.is-firstload,#app.is-transitioning{pointer-events:none}
+
+/* ---------- Texte révélé ligne par ligne (SplitText) ---------- */
+.js-text,.big-text,.text{will-change:transform}
+.line-mask{clip-path:inset(-10% 0 -10% 0);overflow:visible!important}
+[data-split]{visibility:hidden}
+
+/* ---------- Texte "roll" lettre par lettre (contact) ---------- */
+.text-hover{clip-path:inset(0)}
+.text-hover .char{position:relative;display:inline-block;transition:transform var(--speed,1.25s) var(--ease-expo) var(--stagger,0s)}
+.text-hover .char::after{content:attr(data-char);left:0;position:absolute;transform:translateY(120%);text-transform:uppercase}
+.text-hover:hover .char,a:hover .text-hover .char{transform:translate3d(0,-120%,0)}
+
+/* ---------- Parallaxe image ---------- */
+.pr-t{height:fit-content;overflow:clip;position:relative;width:100%}
+.pr-t.fit-w{width:fit-content}
+.pr-el{width:100%;will-change:transform}
+.fit-w .pr-el{width:fit-content}
+
+/* ---------- Hero de page + contenu ---------- */
+.page__hero{align-items:center;display:flex;height:var(--height);justify-content:center;overflow:clip;width:100vw}
+.page__hero .page__hero__inner,.page__hero .media,.page__hero .picture-w{align-items:center;display:flex;height:var(--height);justify-content:center;overflow:clip;width:100vw}
+.page__hero img,.page__hero video{height:100%;width:100%;object-fit:cover}
+@media screen and (max-width:959.8px){.page__hero,.page__hero .page__hero__inner,.page__hero .media,.page__hero .picture-w{max-height:100svh}}
+.page__content{background:var(--c-bg);display:block;padding:var(--offset-double) 0;position:relative}
+.page__content:has(#footer){padding-bottom:0}
+
+/* ---------- Footer ---------- */
+#footer{border-top:1px solid var(--c-text);display:block;padding:var(--offset);position:relative;z-index:10}
+#footer .container{display:flex;justify-content:space-between;width:100%}

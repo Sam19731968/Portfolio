@@ -1,0 +1,117 @@
+/* =========================================================
+   BASE — tokens, polices, reset, utilitaires de mise en page
+   Valeurs reprises du site paolovendramini.com
+   ========================================================= */
+
+/* ---------- Polices ----------
+   NeueMontreal (Pangram Pangram) + PP Nikkei Maru (Pangram Pangram)
+   Polices commerciales : déposez vos fichiers sous licence dans /fonts.
+   La 2e source pointe vers le site d'origine (souvent bloquée par CORS). */
+@font-face{font-display:swap;font-family:NeueMontreal-Regular;font-style:normal;
+  src:url("../fonts/NeueMontreal-Regular.woff2") format("woff2"),url("https://www.paolovendramini.com/fonts/NeueMontreal-Regular.woff2") format("woff2")}
+@font-face{font-display:swap;font-family:NeueMontreal-Bold;font-style:normal;
+  src:url("../fonts/NeueMontreal-Bold.woff2") format("woff2"),url("https://www.paolovendramini.com/fonts/NeueMontreal-Bold.woff2") format("woff2")}
+@font-face{font-display:swap;font-family:PPNikkeiMaru-Medium;font-style:normal;
+  src:url("../fonts/PPNikkeiMaru-Medium.woff2") format("woff2"),url("https://www.paolovendramini.com/fonts/PPNikkeiMaru-Medium.woff2") format("woff2")}
+
+/* ---------- Tokens ---------- */
+:root{
+  /* Couleurs */
+  --c-bg:#fff;
+  --c-text:#000;
+  --c-text-alt:#fff;
+  --c-bg-alt:#f6f2f2;
+  --c-accent:#00f;          /* bleu électrique : curseur, labels, scrollbar */
+  --c-accent-deep:#000053;  /* remplissage "Click & Hold" */
+  --c-placeholder:#f8f8f8;
+
+  /* Easings (cubic-bezier CSS) */
+  --ease-expo:cubic-bezier(.19,1,.22,1);     /* easeOutExpo : quasi toutes les transitions */
+  --ease-quart:cubic-bezier(.165,.84,.44,1); /* easeOutQuart : labels curseur, panneaux */
+
+  /* Grille — mobile (4 col) */
+  --columns:4;
+  --gutter:2rem;
+  --width:92vw;
+  --height:100lvh;
+  --radius:2rem;
+  --vh:.8; /* facteur d'échelle verticale, recalculé en JS (innerHeight/1000) */
+
+  --offset:calc((100vw - var(--width))/2);
+  --offset-half:calc((100vw - var(--width))/4);
+  --offset-double:calc(100vw - var(--width));
+  --gutter-half:calc(var(--gutter)/2);
+  --gutter-double:calc(var(--gutter)*2);
+  --col:calc((var(--width) - (var(--columns) - 1)*var(--gutter))/var(--columns));
+  --col-1:calc(var(--col)*1 + var(--gutter)*0);
+  --col-2:calc(var(--col)*2 + var(--gutter)*1);
+  --col-3:calc(var(--col)*3 + var(--gutter)*2);
+  --col-4:calc(var(--col)*4 + var(--gutter)*3);
+  --col-5:calc(var(--col)*5 + var(--gutter)*4);
+  --col-6:calc(var(--col)*6 + var(--gutter)*5);
+  --col-7:calc(var(--col)*7 + var(--gutter)*6);
+  --col-8:calc(var(--col)*8 + var(--gutter)*7);
+  --col-9:calc(var(--col)*9 + var(--gutter)*8);
+  --col-10:calc(var(--col)*10 + var(--gutter)*9);
+  --col-11:calc(var(--col)*11 + var(--gutter)*10);
+  --col-12:calc(var(--col)*12 + var(--gutter)*11);
+  --col-13:calc(var(--col)*13 + var(--gutter)*12);
+  --col-14:calc(var(--col)*14 + var(--gutter)*13);
+  --col-15:calc(var(--col)*15 + var(--gutter)*14);
+  --col-16:calc(var(--col)*16 + var(--gutter)*15);
+
+  /* Home slider */
+  --panel-height:20svh;
+}
+@media screen and (min-width:960px){:root{--columns:8;--gutter:2rem;--width:95vw}}
+@media screen and (min-width:1280px){:root{--columns:16;--gutter:clamp(1.4rem,1.4vw,2rem);--width:96vw}}
+
+/* ---------- Reset ---------- */
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{font-size:10px}
+body,html{-webkit-font-smoothing:antialiased;font-kerning:none;text-rendering:optimizeSpeed}
+body{background-color:var(--c-bg);color:var(--c-text);font-family:NeueMontreal-Regular,Helvetica,sans-serif;
+  font-size:clamp(1.8rem,1.8vw,2.8rem);line-height:120%;overflow-x:hidden;overscroll-behavior-x:contain}
+h1,h2,h3,h4,h5,h6{font:inherit;line-height:100%}
+a{color:inherit;text-decoration:none}
+li,ul{list-style:none}
+button,input,select,textarea{all:unset;font:inherit}
+button{cursor:pointer}
+img,picture,video,canvas,svg{display:block;max-width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* ---------- Familles ---------- */
+.ff-base{font-family:NeueMontreal-Regular,Helvetica,sans-serif}
+.ff-bold{font-family:NeueMontreal-Bold,Helvetica,sans-serif}
+.ff-n{font-family:PPNikkeiMaru-Medium,Helvetica,sans-serif}
+
+/* ---------- Utilitaires ---------- */
+.tt-u,.uppercase{text-transform:uppercase}
+.ta-c{text-align:center}.ta-r{text-align:right}
+.d-f{display:flex}.d-g{display:grid}.d-b{display:block}
+.fd-col{flex-direction:column}.fd-r{flex-direction:row}
+.jc-fs{justify-content:flex-start}.jc-fe{justify-content:flex-end}.jc-c{justify-content:center}.jc-sb{justify-content:space-between}
+.ai-fs{align-items:flex-start}.ai-fe{align-items:flex-end}.ai-c{align-items:center}.ai-b{align-items:baseline}
+.o-h{overflow:hidden}
+.gap{gap:var(--gutter)}
+.wc-t{will-change:transform}
+
+/* ---------- Conteneurs ---------- */
+.container{position:relative;width:var(--width);margin-left:auto;margin-right:auto}
+.container.small{max-width:var(--width);width:100%}
+@media screen and (min-width:1280px){.container.small{max-width:var(--col-12)}}
+.container.medium{max-width:var(--col-14)}
+.full{width:100%}
+
+/* Images */
+.picture-w{overflow:hidden;position:relative;display:flex}
+.picture{display:flex;width:100%;height:100%;object-fit:cover}
