@@ -26,77 +26,119 @@
     PV.onLeave(() => { gsap.to('[data-transition-target-inner]', { opacity: 0, duration: 0.65, ease: 'power4.out' }); return null; });
   }
 
-  /* ================= WORK = LANDING PROJET ================= */
+  /* ================= WORK = PAGE PROJET ================= */
   if (page === 'work') {
     const slug = new URLSearchParams(location.search).get('p') || D.projects[0].slug;
     const p = D.projects.find((x) => x.slug === slug) || D.projects[0];
-    const L = D.landings[p.slug.replace(/-\d+$/, '')] || Object.values(D.landings)[0];   // nu3-2 → nu3
-    const IMG = (f) => f.startsWith('@') ? f.slice(1) : 'https://www.paolovendramini.com/cms/uploads/' + f + '?format=webp'; // '@chemin' = image locale
-    const g = L.gallery.map(IMG); const at = (i) => g[i % g.length];
-    const idx = D.projects.indexOf(p), next = D.projects[(idx + 1) % D.projects.length];
-    const [name, tagline] = p.title.split(' — ');
-    const words = name.split(' ');
-    const arrow = '<svg viewBox="0 0 11 12"><path d="m5.644 11.7-1-1 3.86-3.66h-8.42v-1.44h8.42l-3.86-3.68 1-1 5.4 5.4z" fill="currentColor"/></svg>';
-    const star = '<svg class="lp-star" viewBox="0 0 40 40"><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M20 3v34"/><path d="M5 11l30 18"/><path d="M5 29l30-18"/></g></svg>';
-    const svcText = { Strategy: 'Positioning, story and tone of voice.', Branding: 'Identity systems built to last.', 'Brand Identity': 'Identity systems built to last.',
-      Packaging: 'Objects people want to keep.', Photography: 'Art-directed images with a point of view.', Illustration: 'Drawn worlds that carry the brand.',
-      Animation: 'Motion that gives the brand a pulse.', 'Art Direction': 'Setting the tone, mood and message.', Print: 'Materials, finishes and touch.' };
+    const L = D.landings[p.slug.replace(/-\d+$/, '')] || {};   // nu3-2 → nu3
+    const IMG = (f) => f.startsWith('@') ? f.slice(1) : /^(https?:|img\/)/.test(f) ? f : 'https://www.paolovendramini.com/cms/uploads/' + f + '?format=webp';
+    const idx = D.projects.indexOf(p);
+    const brand = L.brand || p.title.split(' — ')[0];
+    const date = L.year && /^\d{4}$/.test(L.year) ? L.year : (p.counter || '');
+    // 8 emplacements d'images (rectangles gris) : landings[slug].slots = ['@img/xxx.jpg', ...]
+    const slots = L.slots || [];
+    const slot = (i, cls = '') => `<figure class="pj-slot ${cls}" data-up>${slots[i] ? `<img src="${IMG(slots[i])}" alt="" loading="lazy">` : ''}</figure>`;
     document.title = `${p.title} — Paolo Vendramini`;
+
+    // Couleur du surlignage : celle du projet, assombrie si elle est trop claire pour le fond gris
+    const hex = (p.color || '#c83922').replace('#', ''); const rgb = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    const lum = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
+    const hl = lum > 0.6 ? `rgb(${rgb.map((c) => Math.round(c * 0.55)).join(',')})` : p.color;
     document.body.style.setProperty('--accent', p.color);
+    document.body.style.setProperty('--hl', hl);
 
-    $('.page.work').innerHTML = `<div class="lp">
-      <section class="lp-hero" data-cursor-action="scroll">
-        <div class="lp-hero__media" data-hero-parallax><img src="${p.cover}" alt=""></div>
-        <div class="lp-top"><nav>${D.menu.map((m) => `<a href="${m.href}" data-roll>${m.label === 'Works' ? 'Home' : m.label}</a>`).join('')}</nav><div class="icons"><span></span><span></span></div></div>
-        <div class="lp-hero__kicker" data-up><h2>${L.kicker.replace(' / ', '<br>')}/</h2><p>${p.categories.join(', ')} — ${L.field}.</p></div>
-        <h1 class="lp-hero__title" data-split>${(tagline ? [name, tagline] : words.length > 1 ? [words.slice(0, -1).join(' '), words.at(-1)] : [name]).join('<br>')}</h1>
-        <div class="lp-hero__side" data-up><p>${L.intro}</p><a class="lp-round" href="#lp-s1" data-scroll>${arrow}</a></div>
-        <div class="lp-hero__cards" data-up>
-          <div class="lp-card-stat"><div class="row"><i></i><span>${name}<br>${L.field}</span></div><div><b>${pad(L.outputs.length)}</b><br><small>Disciplines in one system</small></div></div>
-          <div class="lp-card-glass"><span>${L.year}<br>${p.categories[0]}</span><span>✳</span></div>
+    $('.page.work').innerHTML = `<div class="pj">
+      <section class="pj-hero" data-cursor-action="scroll">
+        <div class="pj-hero__media" data-transition-target><img src="${p.cover}" alt=""></div>
+        <span class="pj-hero__corner pj-hero__num">${pad(idx + 1)}</span>
+        <span class="pj-hero__corner pj-hero__name">${p.title}</span>
+        <span class="pj-hero__corner pj-hero__cats">${p.categories.join(', ')}</span>
+      </section>
+      <section class="pj-body">
+        <canvas class="pj-paint"></canvas>
+        <div class="pj-intro">
+          <p class="pj-text" data-hl>${L.intro || ''}</p>
+          <dl class="pj-meta" data-up>
+            <div><dt>Brand</dt><dd>${brand}</dd></div>
+            <div><dt>Name</dt><dd>${L.name || L.kicker || p.title}</dd></div>
+            <div><dt>Date</dt><dd>${date}</dd></div>
+            <div><dt>Catégories</dt><dd>${p.categories.join(', ')}</dd></div>
+          </dl>
         </div>
-        <div class="lp-hero__pills" data-up><div><span class="lp-pill">✕</span><span class="lp-pill">${L.field}</span></div><div>${p.categories.map((c) => `<span class="lp-pill">${c}</span>`).join('')}</div></div>
+        <div class="pj-grid pj-grid--2">${slot(0)}${slot(1)}</div>
+        <div class="pj-grid pj-grid--3">${slot(2)}${slot(3)}${slot(4)}</div>
+        <p class="pj-text pj-center" data-hl>${L.about || ''}</p>
+        <div class="pj-grid pj-grid--wide">${slot(5)}${slot(6)}</div>
+        ${slot(7, 'pj-banner')}
       </section>
-
-      <section class="lp-s1" id="lp-s1">
-        ${star}
-        <div class="side">Shape<br>the future</div>
-        <h2 class="lp-h" data-split data-stagger=".08"><span class="r1">${name} designs a</span><span class="r1">brand system <span class="pill"><img src="${at(0)}" alt=""></span> that</span><span class="indent m">redefines modern</span><span class="indent">${L.field}${/culture/i.test(L.field) ? '' : ' culture'}</span></h2>
-        <p class="lp-small" data-up>${L.about}</p>
-        <div class="lp-s1__grid">${[1, 2, 3].map((i) => `<figure data-up><div class="pr-t"><div class="pr-el" data-speed=".6"><img src="${at(i)}" alt=""></div></div></figure>`).join('')}</div>
-        <a class="lp-s1__link" href="index.html">Our<br>latest<br>projects</a>
-      </section>
-
-      <section class="lp-s2">
-        <h2 class="lp-h" data-split data-stagger=".08">Everything <span class="m">${name}</span><br><span class="m">brand</span> needs to grow</h2>
-        <p class="lp-small" data-up>${L.intro}</p>
-        <div class="lp-s2__row" data-lenis-prevent>
-          ${L.outputs.map((o, i) => `<article class="lp-svc${i === 1 ? ' is-up' : ''}" data-up><img src="${at(4 + i)}" alt=""><span class="lp-pill tag">${p.categories[i % p.categories.length]}</span><h3>${o.replace(' ', '<br>')}</h3><p>${svcText[o] || 'Crafted for the brand.'}</p></article>`).join('')}
-        </div>
-      </section>
-
-      <section class="lp-s3">
-        <h2 class="lp-h" data-split data-stagger=".08"><span class="a">We turn ideas</span><span>into visual <span class="pill"><img src="${at(8)}" alt=""></span> statements</span><span class="m">from vision to delivery —</span><span class="c">impact that lasts</span></h2>
-        <div class="lp-s3__grid">
-          <div class="lp-s3__col"><figure data-up><img src="${at(9)}" alt=""></figure><div class="lp-s3__note">${star}<p class="lp-small">${L.about.split('. ')[0]}.</p></div></div>
-          <a class="lp-next" href="work.html?p=${next.slug}" data-project="${next.slug}" data-cursor-action="discover" data-up>
-            <div class="bg"><img src="${next.cover}" alt=""></div><div class="logo-chip"></div>
-            <span>Explore the next <i></i> project: ${next.title.split(' — ')[0]} <i></i></span><b class="lp-round">${arrow}</b></a>
-          <div class="lp-s3__col"><figure data-up><img src="${at(10)}" alt=""></figure><a class="lp-btn" href="index.html" data-up>Explore all ${arrow}</a></div>
-        </div>
-      </section>
-
-      <footer class="lp-foot"><span>Paolo Vendramini — ${name}</span><span>${D.footer.map((f) => `<a href="${f.href}" target="_blank">${f.label}</a>`).join(' · ')}</span></footer>
     </div>`;
-    $$('.lp [data-roll]').forEach((el) => (el.innerHTML = PV.roll(el.textContent.trim())));
 
-    // Apparitions + entrée du hero
-    on('enter', () => {
-      $$('.lp [data-up]').forEach((el) => gsap.to(el, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
-      gsap.fromTo('.lp-hero__media img', { scale: 1.12 }, { scale: 1, duration: 2, ease: 'expo.out' });
+    /* ---- Texte surligné : les lettres passent du gris au noir, précédées d'une tête de couleur ---- */
+    const HEAD = 26, SPEED = 75, HOLD = 1600, RESET = 700; // lettres de tête, lettres/s, pauses (ms)
+    $$('.pj [data-hl]').forEach((el) => {
+      el.innerHTML = el.textContent.trim().split(/(\s+)/).map((w) => /^\s+$/.test(w) ? ' ' : `<span class="w">${[...w].map((ch) => `<span class="c">${ch}</span>`).join('')}</span>`).join('');
+      const cs = $$('.c', el), N = cs.length, state = new Array(N).fill(0); // 0 gris · 1 tête · 2 noir
+      let pos = 0, phase = 'run', wait = 0, visible = false, t0 = 0;
+      const set = (i, v) => { if (state[i] === v) return; state[i] = v; cs[i].classList.toggle('is-on', v === 2); cs[i].classList.toggle('is-head', v === 1); };
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.3 }).observe(el);
+      gsap.ticker.add((time, dt) => {
+        if (!visible) return;
+        if (phase === 'run') {
+          pos += SPEED * dt / 1000;
+          for (let i = 0; i < N; i++) set(i, i < pos - HEAD ? 2 : i < pos ? 1 : 0);
+          if (pos - HEAD >= N) { phase = 'hold'; wait = HOLD; }
+        } else if ((wait -= dt) <= 0) {
+          if (phase === 'hold') { cs.forEach((_, i) => set(i, 0)); phase = 'reset'; wait = RESET; }
+          else { phase = 'run'; pos = 0; }
+        }
+      });
     });
-    $('[data-scroll]').addEventListener('click', (e) => { e.preventDefault(); PV.lenis.scrollTo('#lp-s1', { duration: 1.4 }); });
-    // vers une autre landing : transition blanche
+
+    /* ---- Pinceau : la souris peint le fond gris clair avec la couleur du projet ---- */
+    const body = $('.pj-body'), paint = $('.pj-paint'), ctx = paint.getContext('2d');
+    let last = null, normal = null, bristles = [];
+    const fit = () => { const w = body.offsetWidth, h = body.offsetHeight; if (paint.width !== w || paint.height !== h) { paint.width = w; paint.height = h; last = null; } };
+    const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+    const loadBrush = () => { bristles = Array.from({ length: 90 }, () => { const o = gauss(); return { off: o * 0.5, w: (1.6 + Math.random() * 3) * (1.3 - Math.abs(o) * 0.7), ink: 1, dry: 0.00005 + Math.random() * 0.0002 + o * o * 0.0016, seed: Math.random() * 100, freq: 0.008 + Math.random() * 0.025, dist: 0 }; }); };
+    const BRUSH_W = 80;
+    const step = (x0, y0, n0, x1, y1, n1, d) => {
+      for (const b of bristles) {
+        b.dist += d; b.ink = Math.max(0.1, b.ink - d * b.dry);
+        const dry = 0.5 + 0.5 * Math.sin(b.dist * b.freq + b.seed) * Math.sin(b.dist * b.freq * 0.37 + b.seed * 2);
+        if (dry > b.ink * 1.05 || Math.random() < (1 - b.ink) * 0.08) continue;
+        ctx.globalAlpha = Math.min(1, 0.7 + b.ink * 0.35); ctx.lineWidth = b.w;
+        ctx.beginPath(); ctx.moveTo(x0 + n0.x * b.off * BRUSH_W, y0 + n0.y * b.off * BRUSH_W); ctx.lineTo(x1 + n1.x * b.off * BRUSH_W, y1 + n1.y * b.off * BRUSH_W); ctx.stroke();
+      }
+    };
+    const stroke = (x0, y0, x1, y1) => {
+      const dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy); if (d < 0.5) return;
+      let n = { x: -dy / d, y: dx / d }; if (normal && n.x * normal.x + n.y * normal.y < 0) n = { x: -n.x, y: -n.y };
+      const ns = normal || n, ne = { x: ns.x + (n.x - ns.x) * 0.35, y: ns.y + (n.y - ns.y) * 0.35 }, l = Math.hypot(ne.x, ne.y); ne.x /= l; ne.y /= l;
+      ctx.strokeStyle = p.color; ctx.lineCap = 'round';
+      const k = Math.max(1, Math.ceil(d / 4)); let px = x0, py = y0, pn = ns;
+      for (let i = 1; i <= k; i++) { const t = i / k, cx = x0 + dx * t, cy = y0 + dy * t, cn = { x: ns.x + (ne.x - ns.x) * t, y: ns.y + (ne.y - ns.y) * t }; step(px, py, pn, cx, cy, cn, d / k); px = cx; py = cy; pn = cn; }
+      normal = ne; ctx.globalAlpha = 1;
+    };
+    const paintAt = (cx, cy) => {
+      const r = body.getBoundingClientRect();
+      if (cx < r.left || cx > r.right || cy < r.top || cy > r.bottom) { last = null; normal = null; return; }
+      fit(); const x = cx - r.left, y = cy - r.top;
+      if (!last || Math.hypot(x - last.x, y - last.y) > 160) { loadBrush(); normal = null; } else stroke(last.x, last.y, x, y);
+      last = { x, y };
+    };
+    let mouse = null;
+    addEventListener('mousemove', (e) => { mouse = [e.clientX, e.clientY]; paintAt(e.clientX, e.clientY); });
+    PV.lenis.on('scroll', () => { if (mouse) paintAt(mouse[0], mouse[1]); }); // la page défile sous le pinceau
+    addEventListener('resize', fit);
+    PV.cursor?.setColor?.(p.color);
+
+    on('enter', () => {
+      fit();
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      $$('.pj [data-up]').forEach((el) => io.observe(el));
+      gsap.fromTo('.pj-hero__media img', { scale: 1.08 }, { scale: 1, duration: 2, ease: 'expo.out' });
+    });
+    // vers une autre page projet : transition blanche
     PV.onLeave(({ url }) => { if (/work\.html/.test(url)) sessionStorage.setItem('pv-transition', 'white'); return null; });
   }
 
