@@ -68,10 +68,11 @@ window.PV_DATA = {
   landings: {
     "vogue": {
       "kicker": "Hybride ! / la mode dans la peau",
+      "name": "Hybride",
       "field": "Fashion",
-      "year": "2025",
-      "intro": "A series of three poster covers — “Hybride ! La mode dans la peau” — where fashion portraits blend with organic textures in pink, peach and blue.",
-      "about": "Image and typography work as one: for each issue, the masthead, the headline and the portrait share a single palette. Add more images to this project to enrich the page.",
+      "year": "2024",
+      "intro": "Ce projet de campagne publicitaire pour Vogue explore la relation entre l’être humain et la nature, à travers un univers visuel mêlant esthétique, sensibilité et imaginaire. L’utilisation de différentes intelligences artificielles nous a permis d’explorer plusieurs pistes créatives et d’enrichir notre réflexion visuelle.",
+      "about": "Ces explorations ont ensuite servi de base à un travail de photomontage, donnant naissance à des compositions dans lesquelles l’humain et les éléments naturels ne font plus qu’un.",
       "outputs": [
         "Poster",
         "Typography",
@@ -80,7 +81,8 @@ window.PV_DATA = {
       ],
       "gallery": [
         "@img/vogue.jpg"
-      ]
+      ],
+      "slots": [null, null, null, null, null, "@img/vogue-wide.jpg", "@img/vogue-square.jpg", null]
     },
     "nidaba": {
       "kicker": "Since 1982 / a gastropub reborn",
