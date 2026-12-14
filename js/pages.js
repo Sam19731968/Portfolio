@@ -46,6 +46,7 @@
     const hl = lum > 0.6 ? `rgb(${rgb.map((c) => Math.round(c * 0.55)).join(',')})` : p.color;
     document.body.style.setProperty('--accent', p.color);
     document.body.style.setProperty('--hl', hl);
+    document.body.style.setProperty('--wait', p.color); // texte en attente = couleur du pinceau
 
     $('.page.work').innerHTML = `<div class="pj">
       <section class="pj-hero" data-cursor-action="scroll">
@@ -65,11 +66,17 @@
             <div><dt>Catégories</dt><dd>${p.categories.join(', ')}</dd></div>
           </dl>
         </div>
+        ${L.layout === 'b' ? `
+        <div class="pj-grid pj-b-a">${slot(0)}${slot(1)}</div>
+        <div class="pj-grid pj-b-b">${slot(2)}${slot(3)}</div>
+        <p class="pj-text pj-center" data-hl>${L.about || ''}</p>
+        <div class="pj-grid pj-b-c">${slot(4, 'c1')}${slot(5, 'c2')}${slot(6, 'c3')}</div>
+        ${slot(7, 'pj-b-d')}` : `
         <div class="pj-grid pj-grid--2">${slot(0)}${slot(1)}</div>
         <div class="pj-grid pj-grid--3">${slot(2)}${slot(3)}${slot(4)}</div>
         <p class="pj-text pj-center" data-hl>${L.about || ''}</p>
         <div class="pj-grid pj-grid--wide">${slot(5)}${slot(6)}</div>
-        ${slot(7, 'pj-banner')}
+        ${slot(7, 'pj-banner')}`}
       </section>
     </div>`;
 

@@ -12,7 +12,7 @@ window.PV_DATA = {
   // Projets affichés : un clic sur le rectangle blanc ouvre leur landing (work.html?p=slug)
   // color = couleur du curseur pour ce projet (tirée de son image de fond)
   projects: [
-    { slug: 'vogue', color: '#e6cfab', title: 'VOGUE', counter: '2025', categories: ['Poster', 'Typography'], bg: 'img/vogue.jpg', cover: 'img/vogue.jpg' },
+    { slug: 'vogue', color: '#e6cfab', title: 'VOGUE', counter: '2024', categories: ['Poster', 'Typography'], bg: 'img/vogue.jpg', cover: 'img/vogue.jpg' },
     { slug: 'buly', color: '#bd2b1a', title: 'Officine Universelle Buly', counter: '2026', categories: ['Editorial Design', 'Social Media'], bg: 'img/buly.jpg', cover: 'img/buly.jpg' },
     { slug: 'la-viarte', color: '#d74424', title: 'La Viarte — Redefine Wine', categories: ['Strategy', 'Branding', 'Pack'], bg: img('THUMB_LA_VIARTE_f4243002c3.png'), cover: img('THUMB_LA_VIARTE_f4243002c3.png'),
       video: 'https://player.vimeo.com/progressive_redirect/download/1114888012/rendition/1080p/viarte_loop%20%281080p%29.mp4?loc=external&signature=3fa559f34e2ccd9911be71ce0a661217306071d7b196bfd689bbd175b6ab61ec' },
@@ -82,7 +82,8 @@ window.PV_DATA = {
       "gallery": [
         "@img/vogue.jpg"
       ],
-      "slots": [null, null, null, null, null, "@img/vogue-wide.jpg", "@img/vogue-square.jpg", null]
+      "layout": "b",
+      "slots": ["@img/vogue-vitrine.jpg", "@img/vogue-salon.jpg", "@img/vogue-sombre.jpg", "@img/vogue-detail-peche.jpg", "@img/vogue-rue.jpg", "@img/vogue-detail-bleu.jpg", "@img/vogue-detail-rose.jpg", "@img/vogue-trio.jpg"]
     },
     "nidaba": {
       "kicker": "Since 1982 / a gastropub reborn",
