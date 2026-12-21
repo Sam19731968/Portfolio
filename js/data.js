@@ -132,6 +132,20 @@ window.PV_DATA = {
       ],
       "gallery": [
         "@img/buly.jpg"
+      ],
+      "rowsWidth": 213,
+      "rows": [
+        { "cols": [132, 68], "h": 95, "imgs": ["@img/buly-livre-opiat.jpg", "@img/buly-colonnes.jpg"] },
+        { "cols": [96, 104], "h": 117, "imgs": ["@img/buly-livre-tube.jpg", "@img/buly-livre-texte.jpg"] },
+        { "cols": [1], "h": 75, "imgs": ["@img/buly-serpent.jpg"] },
+        { "cols": [1], "h": 89, "imgs": ["@img/buly-livre-paysage.jpg"] },
+        "text",
+        { "stack": true, "cols": [88, 114], "rows": [89, 89], "h": 188, "imgs": ["@img/buly-tel-cascade.jpg", "@img/buly-tel-meduse.jpg", "@img/buly-tel-main.jpg"] },
+        { "cols": [1], "h": 87, "imgs": ["@img/buly-tel-bureau.jpg"] },
+        { "cols": [1], "h": 74, "imgs": ["@img/buly-carrousel-eau.jpg"] },
+        { "cols": [1], "h": 75, "imgs": ["@img/buly-carrousel-opiat.jpg"] },
+        { "cols": [142, 54], "h": 94, "imgs": ["@img/buly-stories.jpg", null] },
+        { "cols": [1], "h": 113.5, "imgs": ["@img/buly-grille.jpg"] }
       ]
     },
     "nu3": {
