@@ -48,6 +48,14 @@
     document.body.style.setProperty('--hl', hl);
     document.body.style.setProperty('--wait', p.color); // texte en attente = couleur du pinceau
 
+    // Mise en page libre (data.js → landings[slug].rows), mesures prises sur la maquette :
+    //  { cols: [largeurs], h: hauteur, imgs: [...] }  rangée d'images
+    //  { stack: true, cols: [gauche, droite], rows: [haut, bas], h, imgs: [haut, bas, droite] }  deux empilées + une haute
+    //  'text'  le texte centré
+    const W = L.rowsWidth || 299, img1 = (f) => `<figure class="pj-slot" data-up>${f ? `<img src="${IMG(f)}" alt="" loading="lazy">` : ''}</figure>`;
+    const rowsHTML = (rows) => rows.map((r) => r === 'text' ? `<p class="pj-text pj-center" data-hl>${L.about || ''}</p>`
+      : r.stack ? `<div class="pj-grid pj-row pj-stack" style="grid-template-columns:${r.cols.map((c) => c + 'fr').join(' ')};grid-template-rows:${r.rows.map((c) => c + 'fr').join(' ')};aspect-ratio:${W}/${r.h}">${r.imgs.map(img1).join('')}</div>`
+      : `<div class="pj-grid pj-row" style="grid-template-columns:${r.cols.map((c) => c + 'fr').join(' ')};aspect-ratio:${W}/${r.h}">${r.imgs.map(img1).join('')}</div>`).join('');
     $('.page.work').innerHTML = `<div class="pj">
       <section class="pj-hero" data-cursor-action="scroll">
         <div class="pj-hero__media" data-transition-target><img src="${p.cover}" alt=""></div>
@@ -66,7 +74,7 @@
             <div><dt>Catégories</dt><dd>${p.categories.join(', ')}</dd></div>
           </dl>
         </div>
-        ${L.layout === 'b' ? `
+        ${L.rows ? rowsHTML(L.rows) : L.layout === 'b' ? `
         <div class="pj-grid pj-b-a">${slot(0)}${slot(1)}</div>
         <div class="pj-grid pj-b-b">${slot(2)}${slot(3)}</div>
         <p class="pj-text pj-center" data-hl>${L.about || ''}</p>

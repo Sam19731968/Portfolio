@@ -82,8 +82,16 @@ window.PV_DATA = {
       "gallery": [
         "@img/vogue.jpg"
       ],
-      "layout": "b",
-      "slots": ["@img/vogue-vitrine.jpg", "@img/vogue-salon.jpg", "@img/vogue-sombre.jpg", "@img/vogue-detail-peche.jpg", "@img/vogue-rue.jpg", "@img/vogue-detail-bleu.jpg", "@img/vogue-detail-rose.jpg", "@img/vogue-trio.jpg"]
+      "rowsWidth": 299,
+      "rows": [
+        { "cols": [152, 144], "h": 167, "imgs": ["@img/vogue-vitrine.jpg", "@img/vogue-salon.jpg"] },
+        { "cols": [144, 144], "h": 127, "imgs": ["@img/vogue-sombre.jpg", "@img/vogue-rue.jpg"] },
+        "text",
+        { "stack": true, "cols": [174, 110], "rows": [157, 100], "h": 272, "imgs": ["@img/vogue-detail-peche.jpg", "@img/vogue-detail-bleu.jpg", "@img/vogue-detail-rose.jpg"] },
+        { "cols": [203, 80], "h": 124, "imgs": ["@img/vogue-trio.jpg", null] },
+        { "cols": [154, 126], "h": 102, "imgs": ["@img/vogue-champ.jpg", "@img/vogue-tabouret.jpg"] },
+        { "cols": [96, 181], "h": 132, "imgs": ["@img/vogue-boite.jpg", "@img/vogue-magazines.jpg"] }
+      ]
     },
     "nidaba": {
       "kicker": "Since 1982 / a gastropub reborn",
