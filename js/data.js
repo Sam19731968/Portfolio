@@ -88,7 +88,7 @@ window.PV_DATA = {
         { "cols": [144, 144], "h": 127, "imgs": ["@img/vogue-sombre.jpg", "@img/vogue-rue.jpg"] },
         "text",
         { "stack": true, "cols": [174, 110], "rows": [157, 100], "h": 272, "imgs": ["@img/vogue-detail-peche.jpg", "@img/vogue-detail-bleu.jpg", "@img/vogue-detail-rose.jpg"] },
-        { "cols": [203, 80], "h": 124, "imgs": ["@img/vogue-trio.jpg", null] },
+        { "cols": [203, 80], "h": 124, "imgs": ["@img/vogue-trio.jpg", "@img/vogue-video.mp4"] },
         { "cols": [154, 126], "h": 102, "imgs": ["@img/vogue-champ.jpg", "@img/vogue-tabouret.jpg"] },
         { "cols": [96, 181], "h": 132, "imgs": ["@img/vogue-boite.jpg", "@img/vogue-magazines.jpg"] }
       ]

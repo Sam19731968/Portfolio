@@ -74,7 +74,7 @@
 .fluid-scene{filter:blur(var(--bg-blur));scale:1.08}
 .project__media img,.project__media video{filter:blur(var(--bg-blur));scale:1.08}
 /* Curseur flèche personnalisé (pointe = point actif) */
-html,body,a,button,[data-cursor-action]{cursor:url("../img/cursor.svg") 3 2,auto}
+html,body,a,button,[data-cursor-action]{cursor:url("../img/cursor.svg?v=2") 6 4,auto}
 @media (hover:none){.fluid-blobs,.fluid-scene{display:none}}
 
 /* ---------- Textes masqués (loader) ---------- */

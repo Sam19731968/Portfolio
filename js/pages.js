@@ -52,7 +52,8 @@
     //  { cols: [largeurs], h: hauteur, imgs: [...] }  rangée d'images
     //  { stack: true, cols: [gauche, droite], rows: [haut, bas], h, imgs: [haut, bas, droite] }  deux empilées + une haute
     //  'text'  le texte centré
-    const W = L.rowsWidth || 299, img1 = (f) => `<figure class="pj-slot" data-up>${f ? `<img src="${IMG(f)}" alt="" loading="lazy">` : ''}</figure>`;
+    const media = (f) => /\.(mp4|webm|mov)$/i.test(f) ? `<video src="${IMG(f)}" poster="${IMG(f).replace(/\.\w+$/, "-poster.jpg")}" autoplay muted loop playsinline preload="metadata"></video>` : `<img src="${IMG(f)}" alt="" loading="lazy">`;
+    const W = L.rowsWidth || 299, img1 = (f) => `<figure class="pj-slot" data-up>${f ? media(f) : ''}</figure>`;
     const rowsHTML = (rows) => rows.map((r) => r === 'text' ? `<p class="pj-text pj-center" data-hl>${L.about || ''}</p>`
       : r.stack ? `<div class="pj-grid pj-row pj-stack" style="grid-template-columns:${r.cols.map((c) => c + 'fr').join(' ')};grid-template-rows:${r.rows.map((c) => c + 'fr').join(' ')};aspect-ratio:${W}/${r.h}">${r.imgs.map(img1).join('')}</div>`
       : `<div class="pj-grid pj-row" style="grid-template-columns:${r.cols.map((c) => c + 'fr').join(' ')};aspect-ratio:${W}/${r.h}">${r.imgs.map(img1).join('')}</div>`).join('');
@@ -114,8 +115,8 @@
     let last = null, normal = null, bristles = [];
     const fit = () => { const w = body.offsetWidth, h = body.offsetHeight; if (paint.width !== w || paint.height !== h) { paint.width = w; paint.height = h; last = null; } };
     const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
-    const loadBrush = () => { bristles = Array.from({ length: 90 }, () => { const o = gauss(); return { off: o * 0.5, w: (1.6 + Math.random() * 3) * (1.3 - Math.abs(o) * 0.7), ink: 1, dry: 0.00005 + Math.random() * 0.0002 + o * o * 0.0016, seed: Math.random() * 100, freq: 0.008 + Math.random() * 0.025, dist: 0 }; }); };
-    const BRUSH_W = 80;
+    const loadBrush = () => { bristles = Array.from({ length: 150 }, () => { const o = gauss(); return { off: o * 0.5, w: (2.2 + Math.random() * 4) * (1.3 - Math.abs(o) * 0.7), ink: 1, dry: 0.00005 + Math.random() * 0.0002 + o * o * 0.0016, seed: Math.random() * 100, freq: 0.008 + Math.random() * 0.025, dist: 0 }; }); };
+    const BRUSH_W = 140;
     const step = (x0, y0, n0, x1, y1, n1, d) => {
       for (const b of bristles) {
         b.dist += d; b.ink = Math.max(0.1, b.ink - d * b.dry);

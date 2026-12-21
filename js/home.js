@@ -77,15 +77,15 @@
   // Pinceau "sumi-e" (brosse sèche) : ~44 poils répartis sur la largeur de la
   // brosse, perpendiculaires au mouvement. Cœur dense et opaque, bords effilochés,
   // et chaque poil perd son encre au fil du trait → stries et manques de brosse sèche.
-  const BRUSH_W = 80;                       // largeur de la brosse (px)
+  const BRUSH_W = 140;                       // largeur de la brosse (px)
   let bristles = [], normal = null;
   const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; // ≈ -1..1, centré
   const loadBrush = () => {
-    bristles = Array.from({ length: 90 }, () => {
+    bristles = Array.from({ length: 150 }, () => {
       const o = gauss();
       return {
         off: o * 0.5,                                                   // position sur la largeur
-        w: (1.6 + Math.random() * 3) * (1.3 - Math.abs(o) * 0.7),       // poils épais au centre, fins au bord
+        w: (2.2 + Math.random() * 4) * (1.3 - Math.abs(o) * 0.7),       // poils épais au centre, fins au bord
         ink: 1,
         dry: 0.00005 + Math.random() * 0.0002 + o * o * 0.0016,         // le centre garde l'encre, les bords sèchent
         seed: Math.random() * 100, freq: 0.008 + Math.random() * 0.025, dist: 0,
