@@ -65,7 +65,7 @@ window.PVExplore = (() => {
     img.src = atlas;
 
     const cols = 8, tileW = w / cols;
-    let dpr, W, H, base, zoom, zoomT, fade = 0, off = { x: w / 2, y: h / 2 }, vel = { x: 0, y: 0 }, down = null, raf = 0, alive = true;
+    let dragV = { x: 0, y: 0 }, speed = 0, dpr, W, H, base, zoom, zoomT, fade = 0, off = { x: w / 2, y: h / 2 }, vel = { x: 0, y: 0 }, down = null, raf = 0, alive = true;
     const resize = () => {
       dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
       canvas.width = W * dpr; canvas.height = H * dpr;
@@ -74,14 +74,14 @@ window.PVExplore = (() => {
     resize();
     zoom = base * 2.6; zoomT = base;                         // ouverture : on part zoomé puis on recule
 
-    const onDown = (e) => { down = { x: e.clientX, y: e.clientY }; vel = { x: 0, y: 0 }; zoomT = base * 0.72; el.classList.add('is-drag'); };
+    const onDown = (e) => { down = { x: e.clientX, y: e.clientY }; vel = { x: 0, y: 0 }; el.classList.add('is-drag'); };
     const onMove = (e) => {
       if (!down) return;
       const dx = e.clientX - down.x, dy = e.clientY - down.y; down = { x: e.clientX, y: e.clientY };
       off.x -= dx / zoom; off.y -= dy / zoom; vel = { x: -dx / zoom, y: -dy / zoom };
     };
-    const onUp = () => { if (!down) return; down = null; zoomT = base; el.classList.remove('is-drag'); };
-    const onWheel = (e) => { e.preventDefault(); vel.x += e.deltaX / zoom * 0.25; vel.y += e.deltaY / zoom * 0.25; zoomT = base * 0.85; clearTimeout(onWheel.t); onWheel.t = setTimeout(() => { zoomT = base; }, 220); };
+    const onUp = () => { if (!down) return; down = null; el.classList.remove('is-drag'); };
+    const onWheel = (e) => { e.preventDefault(); vel.x += e.deltaX / zoom * 0.25; vel.y += e.deltaY / zoom * 0.25; };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
     const close = () => {
       alive = false; el.classList.remove('is-open'); document.documentElement.classList.remove('explore-open');
@@ -100,10 +100,15 @@ window.PVExplore = (() => {
       const frame = () => {
         if (!alive) { fade = 0; return; }
         if (!down) { off.x += vel.x; off.y += vel.y; vel.x *= 0.94; vel.y *= 0.94; }  // inertie
-        zoom += (zoomT - zoom) * 0.08; fade += (1 - fade) * 0.1;
+        else { dragV.x = vel.x; dragV.y = vel.y; vel.x *= 0.8; vel.y *= 0.8; }
+        // zoom lié à la vitesse : on recule quand ça bouge, on revient quand ça s'arrête
+        const sp = Math.hypot(vel.x, vel.y) * zoom;                // vitesse en px écran / image
+        speed += (sp - speed) * 0.12;
+        zoomT = base * Math.max(0.5, 1 - Math.min(speed / 40, 1) * 0.5);
+        zoom += (zoomT - zoom) * 0.07; fade += (1 - fade) * 0.1;
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.uniform1i(U.uTex, 0); gl.uniform2f(U.uRes, canvas.width, canvas.height); gl.uniform2f(U.uOff, off.x, off.y);
-        gl.uniform2f(U.uAtlas, w, h); gl.uniform1f(U.uZoom, zoom * dpr); gl.uniform1f(U.uK, 0.55); gl.uniform1f(U.uFade, fade);
+        gl.uniform2f(U.uAtlas, w, h); gl.uniform1f(U.uZoom, zoom * dpr); gl.uniform1f(U.uK, 0.22); gl.uniform1f(U.uFade, fade);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         raf = requestAnimationFrame(frame);
       };
