@@ -22,7 +22,7 @@ window.PVExplore = (() => {
     vec2 q = p * (1. + uK * r2);                                  // bombé : le centre grossit, les bords se resserrent
     vec2 w = q * uRes.y / uZoom + uOff;                           // position dans la grille (px de l'atlas)
     vec3 c = texture(uTex, w / uAtlas).rgb;
-    float v = smoothstep(1.15, .25, length(p * vec2(.82, 1.05)));  // vignette sombre sur les bords
+    float v = smoothstep(1.25, .45, length(p * vec2(.78, 1.)));  // vignette sombre sur les bords
     o = vec4(mix(vec3(.07), c, v) * uFade, 1.);
   }`;
 
@@ -102,8 +102,8 @@ window.PVExplore = (() => {
         if (!down) { off.x += vel.x; off.y += vel.y; vel.x *= 0.94; vel.y *= 0.94; }  // inertie
         zoom += (zoomT - zoom) * 0.08; fade += (1 - fade) * 0.1;
         gl.viewport(0, 0, canvas.width, canvas.height);
-        gl.uniform1i(U.uTex, 0); gl.uniform2f(U.uRes, W, H); gl.uniform2f(U.uOff, off.x, off.y);
-        gl.uniform2f(U.uAtlas, w, h); gl.uniform1f(U.uZoom, zoom); gl.uniform1f(U.uK, 0.55); gl.uniform1f(U.uFade, fade);
+        gl.uniform1i(U.uTex, 0); gl.uniform2f(U.uRes, canvas.width, canvas.height); gl.uniform2f(U.uOff, off.x, off.y);
+        gl.uniform2f(U.uAtlas, w, h); gl.uniform1f(U.uZoom, zoom * dpr); gl.uniform1f(U.uK, 0.55); gl.uniform1f(U.uFade, fade);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         raf = requestAnimationFrame(frame);
       };
