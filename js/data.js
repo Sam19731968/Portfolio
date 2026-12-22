@@ -184,16 +184,16 @@ window.PV_DATA = {
       "rowsWidth": 229,
       "rows": [
         { "cols": [1], "h": 127, "imgs": [null] },
-        { "cols": [1], "h": 38, "imgs": [null] },
+        { "cols": [1], "h": 38, "plain": true, "imgs": ["@img/neon-logos.png"] },
         { "cols": [65, 65, 86], "h": 65, "imgs": [null, null, null] },
-        { "stackR": true, "cols": [133, 86], "rows": [57, 63], "h": 128, "imgs": [null, null, null] },
+        { "stackR": true, "cols": [133, 86], "rows": [57, 63], "h": 128, "imgs": ["@img/neon-trophee.jpg", "@img/neon-kiosque.jpg", null] },
         "text",
-        { "cols": [1], "h": 120, "imgs": [null] },
+        { "cols": [1], "h": 120, "imgs": ["@img/neon-billets.jpg"] },
         { "cols": [111, 109], "h": 77, "imgs": [null, null] },
         { "cols": [80, 74, 54], "h": 57, "imgs": [null, null, null] },
         { "cols": [115, 102], "h": 76, "imgs": [null, null] },
-        { "stackR": true, "cols": [136, 88], "rows": [46, 50], "h": 105, "imgs": [null, null, null] },
-        { "cols": [90, 126], "h": 128, "imgs": [null, null] },
+        { "stackR": true, "cols": [136, 88], "rows": [46, 50], "h": 105, "imgs": ["@img/neon-drapeaux-rose.jpg", "@img/neon-bracelets-1.jpg", "@img/neon-bracelets-2.jpg"] },
+        { "cols": [90, 126], "h": 128, "imgs": ["@img/neon-banniere.jpg", "@img/neon-drapeaux-orange.jpg"] },
         { "columns": [{ "w": 81, "rows": [80, 57] }, { "w": 64, "rows": [55, 82] }, { "w": 76, "rows": [71, 69] }], "h": 147 }
       ]
     },

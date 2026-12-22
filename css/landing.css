@@ -109,3 +109,5 @@ html.explore-open,html.explore-open body{overflow:hidden}
 .pj-stack--r .pj-slot:first-child{grid-column:1;grid-row:1/3}
 .pj-cols .pj-col{display:grid;gap:var(--gap);min-height:0}
 .pj-link{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;cursor:pointer;word-break:break-all}
+.pj-row--plain .pj-slot{background:none}
+.pj-row--plain .pj-slot img{object-fit:contain}
