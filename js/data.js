@@ -145,7 +145,7 @@ window.PV_DATA = {
         { "cols": [1], "h": 74, "imgs": ["@img/buly-carrousel-eau.jpg"] },
         { "cols": [1], "h": 75, "imgs": ["@img/buly-carrousel-opiat.jpg"] },
         { "cols": [142, 54], "h": 94, "imgs": ["@img/buly-stories.jpg", "@img/buly-video.mp4"] },
-        { "cols": [1], "h": 113.5, "imgs": ["@img/buly-grille.jpg"], "explore": { "atlas": "img/buly-atlas.jpg", "w": 2278, "h": 1226 } }
+        { "cols": [1], "h": 150.1, "imgs": ["@img/buly-grille.jpg"], "explore": { "atlas": "img/buly-atlas.jpg", "w": 2278, "h": 1226 } }
       ]
     },
     "nu3": {

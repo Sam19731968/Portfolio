@@ -102,3 +102,6 @@ body[data-page=work] .nav{display:none}
 .pv-explore__close{position:absolute;top:2.2rem;right:2.4rem;width:4.4rem;height:4.4rem;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font-size:1.6rem;cursor:pointer;z-index:2}
 .pv-explore__hint{position:absolute;left:50%;bottom:2.6rem;transform:translateX(-50%);margin:0;padding:.8rem 1.6rem;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:1.2rem;letter-spacing:.02em;pointer-events:none;backdrop-filter:blur(8px)}
 html.explore-open,html.explore-open body{overflow:hidden}
+.pj-explore{position:relative}
+.pj-explore__btn{position:absolute;left:50%;top:50%;z-index:3;width:clamp(9rem,11vw,17rem);aspect-ratio:1;border-radius:50%;background:#bd2b1a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(1.5rem,1.75vw,2.7rem);line-height:1.1;letter-spacing:.01em;transform:translate(-50%,-50%);transition:transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.pj-explore:hover .pj-explore__btn{transform:translate(-50%,-50%) scale(1.08)}
