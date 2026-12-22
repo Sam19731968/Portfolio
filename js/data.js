@@ -189,12 +189,12 @@ window.PV_DATA = {
         { "stackR": true, "cols": [133, 86], "rows": [57, 63], "h": 128, "imgs": ["@img/neon-trophee.jpg", "@img/neon-kiosque.jpg", null] },
         "text",
         { "cols": [1], "h": 120, "imgs": ["@img/neon-billets.jpg"] },
-        { "cols": [111, 109], "h": 77, "imgs": [null, null] },
-        { "cols": [80, 74, 54], "h": 57, "imgs": [null, null, null] },
-        { "cols": [115, 102], "h": 76, "imgs": [null, null] },
+        { "cols": [111, 109], "h": 77, "imgs": ["@img/neon-bracelet-duo.jpg", "@img/neon-bracelet-marron.jpg"] },
+        { "cols": [80, 74, 54], "h": 57, "imgs": ["@img/neon-bracelet-bleu.jpg", "@img/neon-bracelet-vert.jpg", "@img/neon-bracelet-noir.jpg"] },
+        { "cols": [115, 102], "h": 76, "imgs": ["@img/neon-bracelet-rose.jpg", "@img/neon-poignee.jpg"] },
         { "stackR": true, "cols": [136, 88], "rows": [46, 50], "h": 105, "imgs": ["@img/neon-drapeaux-rose.jpg", "@img/neon-bracelets-1.jpg", "@img/neon-bracelets-2.jpg"] },
         { "cols": [90, 126], "h": 128, "imgs": ["@img/neon-banniere.jpg", "@img/neon-drapeaux-orange.jpg"] },
-        { "columns": [{ "w": 81, "rows": [80, 57] }, { "w": 64, "rows": [55, 82] }, { "w": 76, "rows": [71, 69] }], "h": 147 }
+        { "columns": [{ "w": 81, "rows": [80, 57], "imgs": ["@img/neon-tshirt-perfect.jpg", "@img/neon-tshirt-herbe.jpg"] }, { "w": 64, "rows": [55, 82], "imgs": ["@img/neon-tshirt-anora.jpg", "@img/neon-tshirt-parasite.jpg"] }, { "w": 76, "rows": [71, 69], "imgs": ["@img/neon-tshirt-portrait.jpg", "@img/neon-tshirt-anatomie.jpg"] }], "h": 147 }
       ]
     },
     "liende-collection": {
