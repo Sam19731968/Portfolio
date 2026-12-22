@@ -6,7 +6,7 @@ const CMS = 'https://www.paolovendramini.com/cms/uploads/';
 const img = (f) => CMS + f + '?format=webp';
 
 window.PV_DATA = {
-  categories: ['Strategy', 'Branding', 'Pack', 'Poster', 'Typography', 'Editorial Design', 'Social Media'],
+  categories: ['Strategy', 'Branding', 'Pack', 'Poster', 'Typography', 'Editorial Design', 'Social Media', 'Visual Identity', 'Motion Design', '3D Design'],
 
   // bg = média plein écran du slider · cover = vignette au centre du panneau
   // Projets affichés : un clic sur le rectangle blanc ouvre leur landing (work.html?p=slug)
@@ -14,8 +14,7 @@ window.PV_DATA = {
   projects: [
     { slug: 'vogue', color: '#e6cfab', title: 'VOGUE', counter: '2024', categories: ['Poster', 'Typography'], bg: 'img/vogue.jpg', cover: 'img/vogue.jpg' },
     { slug: 'buly', color: '#bd2b1a', title: 'Officine Universelle Buly', counter: '2026', categories: ['Editorial Design', 'Social Media'], bg: 'img/buly.jpg', cover: 'img/buly.jpg' },
-    { slug: 'la-viarte', color: '#d74424', title: 'La Viarte — Redefine Wine', categories: ['Strategy', 'Branding', 'Pack'], bg: img('THUMB_LA_VIARTE_f4243002c3.png'), cover: img('THUMB_LA_VIARTE_f4243002c3.png'),
-      video: 'https://player.vimeo.com/progressive_redirect/download/1114888012/rendition/1080p/viarte_loop%20%281080p%29.mp4?loc=external&signature=3fa559f34e2ccd9911be71ce0a661217306071d7b196bfd689bbd175b6ab61ec' },
+    { slug: 'la-viarte', color: '#d74424', title: 'Neon', counter: '2026', categories: ['Visual Identity', 'Motion Design', '3D Design'], bg: 'img/neon.jpg', cover: 'img/neon.jpg' },
     { slug: 'liende-collection', color: '#d7b18f', title: 'Liende Collection', categories: ['Branding', 'Pack'], bg: img('THUMB_LIENDE_COLLECTION_6c25917170.png'), cover: img('10_4d004088be.jpg') },
     { slug: 'zija', color: '#d1b46d', title: 'Zija', categories: ['Branding', 'Pack'], bg: img('THUMB_ZIJA_edd4934f8b.png'), cover: img('COVER_ZIJA_6195a08454.jpg') },
     { slug: 'sium', color: '#2b2e34', title: 'Sium', categories: ['Branding', 'Pack'], bg: img('THUMB_SIUM_b28b394a29.png'), cover: img('2_c479804935.jpg') },
@@ -176,30 +175,26 @@ window.PV_DATA = {
       ]
     },
     "la-viarte": {
-      "kicker": "Redefine wine / Colli Orientali",
-      "field": "Wine",
-      "year": "Wine",
-      "intro": "At La Viarte, wine is a gateway to new worlds — decades-old vineyards and a constant drive to innovate, embracing tradition to redefine wine.",
-      "about": "A comprehensive revitalisation of a winery once in the shadows: a new tagline, a new visual system and a digital presence built around one idea — Redefine Wine.",
-      "outputs": [
-        "Strategy",
-        "Branding",
-        "Packaging",
-        "Photography"
-      ],
-      "gallery": [
-        "2_1251005bb6.jpg",
-        "3_2d3149c6c3.jpg",
-        "4_A_2829c75440.jpg",
-        "4_B_a7590b79f4.jpg",
-        "6_A_3fa36bd2c6.jpg",
-        "6_B_9539d8d474.jpg",
-        "7_222f5c4617.jpg",
-        "8_A_2ddb46f49c.jpg",
-        "8_B_cebf7d2e76.jpg",
-        "9_bd2950874d.jpg",
-        "11_A_acf0d63f0d.jpg",
-        "12_181086aea5.jpg"
+      "kicker": "Neon",
+      "name": "Neon",
+      "year": "2026",
+      "intro": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library.",
+      "about": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library.",
+      "gallery": [],
+      "rowsWidth": 229,
+      "rows": [
+        { "cols": [1], "h": 127, "imgs": [null] },
+        { "cols": [1], "h": 38, "imgs": [null] },
+        { "cols": [65, 65, 86], "h": 65, "imgs": [null, null, null] },
+        { "stackR": true, "cols": [133, 86], "rows": [57, 63], "h": 128, "imgs": [null, null, null] },
+        "text",
+        { "cols": [1], "h": 120, "imgs": [null] },
+        { "cols": [111, 109], "h": 77, "imgs": [null, null] },
+        { "cols": [80, 74, 54], "h": 57, "imgs": [null, null, null] },
+        { "cols": [115, 102], "h": 76, "imgs": [null, null] },
+        { "stackR": true, "cols": [136, 88], "rows": [46, 50], "h": 105, "imgs": [null, null, null] },
+        { "cols": [90, 126], "h": 128, "imgs": [null, null] },
+        { "columns": [{ "w": 81, "rows": [80, 57] }, { "w": 64, "rows": [55, 82] }, { "w": 76, "rows": [71, 69] }], "h": 147 }
       ]
     },
     "liende-collection": {

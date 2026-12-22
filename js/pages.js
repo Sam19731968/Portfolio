@@ -66,7 +66,8 @@
       : `<img src="${IMG(f)}" alt="" loading="lazy">`;
     const W = L.rowsWidth || 299, img1 = (f) => `<figure class="pj-slot" data-up>${f ? media(f) : ''}</figure>`;
     const rowsHTML = (rows) => rows.map((r) => r === 'text' ? `<p class="pj-text pj-center" data-hl>${L.about || ''}</p>`
-      : r.stack ? `<div class="pj-grid pj-row pj-stack" style="grid-template-columns:${r.cols.map((c) => c + 'fr').join(' ')};grid-template-rows:${r.rows.map((c) => c + 'fr').join(' ')};aspect-ratio:${W}/${r.h}">${r.imgs.map(img1).join('')}</div>`
+      : r.columns ? `<div class="pj-grid pj-row pj-cols" style="grid-template-columns:${r.columns.map((c) => c.w + 'fr').join(' ')};aspect-ratio:${W}/${r.h}">${r.columns.map((c) => `<div class="pj-col" style="grid-template-rows:${c.rows.map((x) => x + 'fr').join(' ')}">${c.rows.map((_, i) => img1(c.imgs?.[i])).join('')}</div>`).join('')}</div>`
+      : (r.stack || r.stackR) ? `<div class="pj-grid pj-row pj-stack${r.stackR ? ' pj-stack--r' : ''}" style="grid-template-columns:${r.cols.map((c) => c + 'fr').join(' ')};grid-template-rows:${r.rows.map((c) => c + 'fr').join(' ')};aspect-ratio:${W}/${r.h}">${r.imgs.map(img1).join('')}</div>`
       : `<div class="pj-grid pj-row" style="grid-template-columns:${r.cols.map((c) => c + 'fr').join(' ')};aspect-ratio:${W}/${r.h}">${r.imgs.map(img1).join('').replace(r.explore ? '<figure class="pj-slot"' : /^$/, `<figure class="pj-slot pj-explore" data-explore='${JSON.stringify(r.explore)}'`)}</div>`).join('');
     $('.page.work').innerHTML = `<div class="pj">
       <section class="pj-hero" data-cursor-action="scroll">
