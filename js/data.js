@@ -14,7 +14,7 @@ window.PV_DATA = {
   projects: [
     { slug: 'vogue', color: '#e6cfab', title: 'VOGUE', counter: '2024', categories: ['Poster', 'Typography'], bg: 'img/vogue.jpg', cover: 'img/vogue.jpg' },
     { slug: 'buly', color: '#bd2b1a', title: 'Officine Universelle Buly', counter: '2026', categories: ['Editorial Design', 'Social Media'], bg: 'img/buly.jpg', cover: 'img/buly.jpg' },
-    { slug: 'la-viarte', color: '#d74424', title: 'Neon', counter: '2026', categories: ['Visual Identity', 'Motion Design', '3D Design'], bg: 'img/neon.jpg', cover: 'img/neon.jpg' },
+    { slug: 'la-viarte', color: '#ff1a2e', title: 'Neon', counter: '2026', categories: ['Visual Identity', 'Motion Design', '3D Design'], bg: 'img/neon.jpg', cover: 'img/neon.jpg' },
     { slug: 'liende-collection', color: '#d7b18f', title: 'Liende Collection', categories: ['Branding', 'Pack'], bg: img('THUMB_LIENDE_COLLECTION_6c25917170.png'), cover: img('10_4d004088be.jpg') },
     { slug: 'zija', color: '#d1b46d', title: 'Zija', categories: ['Branding', 'Pack'], bg: img('THUMB_ZIJA_edd4934f8b.png'), cover: img('COVER_ZIJA_6195a08454.jpg') },
     { slug: 'sium', color: '#2b2e34', title: 'Sium', categories: ['Branding', 'Pack'], bg: img('THUMB_SIUM_b28b394a29.png'), cover: img('2_c479804935.jpg') },
@@ -178,8 +178,8 @@ window.PV_DATA = {
       "kicker": "Neon",
       "name": "Neon",
       "year": "2026",
-      "intro": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library.",
-      "about": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library.",
+      "intro": "Ce projet de direction artistique pour un festival de cinéma autour de NEON explore la notion d’image persistante, celle qui continue de nous habiter bien après sa disparition. Notre réflexion s’est orientée vers le phénomène des images rémanentes négatives, établissant un parallèle entre la persistance visuelle et l’empreinte émotionnelle laissée par le cinéma.\n\nCe concept se déploie à travers la réalisation d’un teaser réunissant les films de la sélection, la conception d’un site web, la modélisation 3D d’une installation scénographique ainsi que le développement d’une identité visuelle déclinée sur différents supports : affiches, billets, bracelets et goodies. L’ensemble propose une expérience immersive qui prolonge l’impact de l’image au-delà de l’écran.",
+      "about": "Prolongez l’expérience du festival en accédant au site web et votez pour votre film préféré, https://sam19731968.github.io/Site-Neon/index.html#.",
       "gallery": [],
       "rowsWidth": 229,
       "rows": [

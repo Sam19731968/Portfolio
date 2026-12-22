@@ -116,7 +116,13 @@
     /* ---- Texte surligné : les lettres passent du gris au noir, précédées d'une tête de couleur ---- */
     const HEAD = 26, SPEED = 75, HOLD = 1600, RESET = 700; // lettres de tête, lettres/s, pauses (ms)
     $$('.pj [data-hl]').forEach((el) => {
-      el.innerHTML = el.textContent.trim().split(/(\s+)/).map((w) => /^\s+$/.test(w) ? ' ' : `<span class="w">${[...w].map((ch) => `<span class="c">${ch}</span>`).join('')}</span>`).join('');
+      const chars = (w) => [...w].map((ch) => `<span class="c">${ch}</span>`).join('');
+      el.innerHTML = el.textContent.trim().split(/(\s+)/).map((w) => {
+        if (/^\s+$/.test(w)) return /\n/.test(w) ? '<br><br>' : ' ';           // saut de paragraphe
+        const m = w.match(/^(https?:\/\/\S+?)([.,;:!?]?)$/);                     // lien cliquable
+        if (m) return `<a class="w pj-link" href="${m[1]}" target="_blank" rel="noopener">${chars(m[1].replace(/^https?:\/\//, ''))}</a>${m[2] ? `<span class="w">${chars(m[2])}</span>` : ''}`;
+        return `<span class="w">${chars(w)}</span>`;
+      }).join('');
       const cs = $$('.c', el), N = cs.length, state = new Array(N).fill(0); // 0 gris · 1 tête · 2 noir
       let pos = 0, phase = 'run', wait = 0, visible = false, t0 = 0;
       const set = (i, v) => { if (state[i] === v) return; state[i] = v; cs[i].classList.toggle('is-on', v === 2); cs[i].classList.toggle('is-head', v === 1); };
