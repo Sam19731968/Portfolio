@@ -47,7 +47,7 @@ window.PVExplore = (() => {
     return { el, canvas, gl, U, tex };
   };
 
-  const open = ({ atlas, w, h, from }) => {
+  const open = ({ atlas, w, h, cols: nCols = 8, from }) => {
     ui = ui || build();
     if (!ui) return;
     const { el, canvas, gl, U, tex } = ui;
@@ -64,7 +64,7 @@ window.PVExplore = (() => {
     };
     img.src = atlas;
 
-    const cols = 8, tileW = w / cols;
+    const tileW = w / nCols;
     let dragV = { x: 0, y: 0 }, speed = 0, dpr, W, H, base, zoom, zoomT, fade = 0, off = { x: w / 2, y: h / 2 }, vel = { x: 0, y: 0 }, down = null, raf = 0, alive = true;
     const resize = () => {
       dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
