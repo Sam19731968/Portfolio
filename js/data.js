@@ -125,7 +125,7 @@ window.PV_DATA = {
       "field": "Beauty",
       "year": "2026",
       "intro": "An editorial book for Officine Universelle Buly: a journey through travel, scents and memory, told in images and words.",
-      "about": "Texte à compléter : présentez ici le projet, le contexte et votre rôle.",
+      "about": "Dans le prolongement de l’édition collector, une déclinaison plus dynamique du concept a été pensée pour les réseaux sociaux. L’univers graphique du magazine a été adapté aux codes du digital à travers différents formats : carrousels, publications statiques, stories interactives et reel. L’objectif est de prolonger l’expérience du lecteur, de susciter sa curiosité et de renforcer son engagement tout en préservant l’identité visuelle et le caractère singulier du projet.",
       "outputs": [
         "Editorial Design",
         "Social Media"
@@ -144,7 +144,7 @@ window.PV_DATA = {
         { "cols": [1], "h": 87, "imgs": ["@img/buly-tel-bureau.jpg"] },
         { "cols": [1], "h": 74, "imgs": ["@img/buly-carrousel-eau.jpg"] },
         { "cols": [1], "h": 75, "imgs": ["@img/buly-carrousel-opiat.jpg"] },
-        { "cols": [142, 54], "h": 94, "imgs": ["@img/buly-stories.jpg", null] },
+        { "cols": [142, 54], "h": 94, "imgs": ["@img/buly-stories.jpg", "@img/buly-video.mp4"] },
         { "cols": [1], "h": 113.5, "imgs": ["@img/buly-grille.jpg"] }
       ]
     },

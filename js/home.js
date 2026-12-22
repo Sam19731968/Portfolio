@@ -81,27 +81,17 @@
   let bristles = [], normal = null;
   const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; // ≈ -1..1, centré
   const loadBrush = () => {
-    bristles = Array.from({ length: 150 }, () => {
-      const o = gauss();
-      return {
-        off: o * 0.5,                                                   // position sur la largeur
-        w: (2.2 + Math.random() * 4) * (1.3 - Math.abs(o) * 0.7),       // poils épais au centre, fins au bord
-        ink: 1,
-        dry: 0.00005 + Math.random() * 0.0002 + o * o * 0.0016,         // le centre garde l'encre, les bords sèchent
-        seed: Math.random() * 100, freq: 0.008 + Math.random() * 0.025, dist: 0,
-      };
+    // brosse nette et homogène : poils répartis régulièrement, encre constante, bords légèrement adoucis
+    bristles = Array.from({ length: 70 }, (_, i, a) => {
+      const o = (i + 0.5) / a.length - 0.5;
+      return { off: o, w: 4 + Math.random() * 0.8, edge: Math.abs(o) > 0.46 };
     });
   };
   // Un pas de pinceau (≤ 4 px) : chaque poil trace un segment continu
   const step = (x0, y0, n0, x1, y1, n1, d) => {
     const W = BRUSH_W * pdpr;
     for (const b of bristles) {
-      b.dist += d; b.ink = Math.max(0.1, b.ink - d * b.dry);
-      // sécheresse corrélée le long du trait → longues stries et manques (brosse sèche)
-      const dryness = 0.5 + 0.5 * Math.sin(b.dist * b.freq + b.seed) * Math.sin(b.dist * b.freq * 0.37 + b.seed * 2);
-      if (dryness > b.ink * 1.05) continue;
-      if (Math.random() < (1 - b.ink) * 0.08) continue;            // grain de brosse sèche
-      pctx.globalAlpha = Math.min(1, 0.7 + b.ink * 0.35);
+      pctx.globalAlpha = b.edge ? 0.55 : 1;
       pctx.lineWidth = b.w * pdpr;
       pctx.beginPath();
       pctx.moveTo(x0 + n0.x * b.off * W, y0 + n0.y * b.off * W);

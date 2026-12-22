@@ -52,7 +52,18 @@
     //  { cols: [largeurs], h: hauteur, imgs: [...] }  rangée d'images
     //  { stack: true, cols: [gauche, droite], rows: [haut, bas], h, imgs: [haut, bas, droite] }  deux empilées + une haute
     //  'text'  le texte centré
-    const media = (f) => /\.(mp4|webm|mov)$/i.test(f) ? `<video src="${IMG(f)}" poster="${IMG(f).replace(/\.\w+$/, "-poster.jpg")}" autoplay muted loop playsinline preload="metadata"></video>` : `<img src="${IMG(f)}" alt="" loading="lazy">`;
+    const ICON = {
+      play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+      pause: '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+      sound: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 9v6h4l5 4V5L8 9z"/></svg>',
+      muted: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>',
+      full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+    };
+    // vidéo : lecture auto en boucle et sans le son, avec boutons lecture/pause, son et plein écran
+    const media = (f) => /\.(mp4|webm|mov)$/i.test(f)
+      ? `<video src="${IMG(f)}" poster="${IMG(f).replace(/\.\w+$/, '-poster.jpg')}" autoplay muted loop playsinline preload="metadata"></video>
+         <div class="pj-vctrl"><button type="button" data-v="play" aria-label="Pause">${ICON.pause}</button><button type="button" data-v="mute" aria-label="Activer le son">${ICON.muted}</button><button type="button" data-v="full" aria-label="Plein écran">${ICON.full}</button></div>`
+      : `<img src="${IMG(f)}" alt="" loading="lazy">`;
     const W = L.rowsWidth || 299, img1 = (f) => `<figure class="pj-slot" data-up>${f ? media(f) : ''}</figure>`;
     const rowsHTML = (rows) => rows.map((r) => r === 'text' ? `<p class="pj-text pj-center" data-hl>${L.about || ''}</p>`
       : r.stack ? `<div class="pj-grid pj-row pj-stack" style="grid-template-columns:${r.cols.map((c) => c + 'fr').join(' ')};grid-template-rows:${r.rows.map((c) => c + 'fr').join(' ')};aspect-ratio:${W}/${r.h}">${r.imgs.map(img1).join('')}</div>`
@@ -89,6 +100,18 @@
       </section>
     </div>`;
 
+    $$('.pj-vctrl').forEach((c) => {
+      const v = c.previousElementSibling, btn = (k) => $(`[data-v=${k}]`, c);
+      const sync = () => {
+        btn('play').innerHTML = v.paused ? ICON.play : ICON.pause; btn('play').setAttribute('aria-label', v.paused ? 'Lecture' : 'Pause');
+        btn('mute').innerHTML = v.muted ? ICON.muted : ICON.sound; btn('mute').setAttribute('aria-label', v.muted ? 'Activer le son' : 'Couper le son');
+      };
+      btn('play').onclick = () => { v.paused ? v.play() : v.pause(); };
+      btn('mute').onclick = () => { v.muted = !v.muted; if (!v.muted && v.paused) v.play(); sync(); };
+      btn('full').onclick = () => { const r = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen; if (r) r.call(v); };
+      ['play', 'pause', 'volumechange'].forEach((e) => v.addEventListener(e, sync)); sync();
+    });
+
     /* ---- Texte surligné : les lettres passent du gris au noir, précédées d'une tête de couleur ---- */
     const HEAD = 26, SPEED = 75, HOLD = 1600, RESET = 700; // lettres de tête, lettres/s, pauses (ms)
     $$('.pj [data-hl]').forEach((el) => {
@@ -115,14 +138,11 @@
     let last = null, normal = null, bristles = [];
     const fit = () => { const w = body.offsetWidth, h = body.offsetHeight; if (paint.width !== w || paint.height !== h) { paint.width = w; paint.height = h; last = null; } };
     const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
-    const loadBrush = () => { bristles = Array.from({ length: 150 }, () => { const o = gauss(); return { off: o * 0.5, w: (2.2 + Math.random() * 4) * (1.3 - Math.abs(o) * 0.7), ink: 1, dry: 0.00005 + Math.random() * 0.0002 + o * o * 0.0016, seed: Math.random() * 100, freq: 0.008 + Math.random() * 0.025, dist: 0 }; }); };
+    const loadBrush = () => { bristles = Array.from({ length: 70 }, (_, i, a) => { const o = (i + 0.5) / a.length - 0.5; return { off: o, w: 4 + Math.random() * 0.8, edge: Math.abs(o) > 0.46 }; }); }; // brosse nette et homogène
     const BRUSH_W = 140;
     const step = (x0, y0, n0, x1, y1, n1, d) => {
       for (const b of bristles) {
-        b.dist += d; b.ink = Math.max(0.1, b.ink - d * b.dry);
-        const dry = 0.5 + 0.5 * Math.sin(b.dist * b.freq + b.seed) * Math.sin(b.dist * b.freq * 0.37 + b.seed * 2);
-        if (dry > b.ink * 1.05 || Math.random() < (1 - b.ink) * 0.08) continue;
-        ctx.globalAlpha = Math.min(1, 0.7 + b.ink * 0.35); ctx.lineWidth = b.w;
+        ctx.globalAlpha = b.edge ? 0.55 : 1; ctx.lineWidth = b.w;
         ctx.beginPath(); ctx.moveTo(x0 + n0.x * b.off * BRUSH_W, y0 + n0.y * b.off * BRUSH_W); ctx.lineTo(x1 + n1.x * b.off * BRUSH_W, y1 + n1.y * b.off * BRUSH_W); ctx.stroke();
       }
     };
