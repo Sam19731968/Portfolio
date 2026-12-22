@@ -67,7 +67,7 @@
     const W = L.rowsWidth || 299, img1 = (f) => `<figure class="pj-slot" data-up>${f ? media(f) : ''}</figure>`;
     const rowsHTML = (rows) => rows.map((r) => r === 'text' ? `<p class="pj-text pj-center" data-hl>${L.about || ''}</p>`
       : r.stack ? `<div class="pj-grid pj-row pj-stack" style="grid-template-columns:${r.cols.map((c) => c + 'fr').join(' ')};grid-template-rows:${r.rows.map((c) => c + 'fr').join(' ')};aspect-ratio:${W}/${r.h}">${r.imgs.map(img1).join('')}</div>`
-      : `<div class="pj-grid pj-row" style="grid-template-columns:${r.cols.map((c) => c + 'fr').join(' ')};aspect-ratio:${W}/${r.h}">${r.imgs.map(img1).join('')}</div>`).join('');
+      : `<div class="pj-grid pj-row" style="grid-template-columns:${r.cols.map((c) => c + 'fr').join(' ')};aspect-ratio:${W}/${r.h}">${r.imgs.map(img1).join('').replace(r.explore ? '<figure class="pj-slot"' : /^$/, `<figure class="pj-slot pj-explore" data-explore='${JSON.stringify(r.explore)}'`)}</div>`).join('');
     $('.page.work').innerHTML = `<div class="pj">
       <section class="pj-hero" data-cursor-action="scroll">
         <div class="pj-hero__media" data-transition-target><img src="${p.cover}" alt=""></div>
@@ -172,6 +172,7 @@
       fit();
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
       $$('.pj [data-up]').forEach((el) => io.observe(el));
+      $$('.pj [data-explore]').forEach((el) => el.addEventListener('click', () => window.PVExplore?.open({ ...JSON.parse(el.dataset.explore), from: el })));
       gsap.fromTo('.pj-hero__media img', { scale: 1.08 }, { scale: 1, duration: 2, ease: 'expo.out' });
     });
     // vers une autre page projet : transition blanche
