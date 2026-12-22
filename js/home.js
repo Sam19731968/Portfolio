@@ -82,8 +82,8 @@
   const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; // ≈ -1..1, centré
   const loadBrush = () => {
     // brosse nette et homogène : poils répartis régulièrement, encre constante, bords légèrement adoucis
-    bristles = Array.from({ length: 70 }, (_, i, a) => {
-      const o = (i + 0.5) / a.length - 0.5;
+    bristles = Array.from({ length: 70 }, (_, i) => {
+      const o = (i + 0.5) / 70 - 0.5;
       return { off: o, w: 4 + Math.random() * 0.8, edge: Math.abs(o) > 0.46 };
     });
   };

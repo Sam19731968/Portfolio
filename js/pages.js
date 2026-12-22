@@ -138,7 +138,7 @@
     let last = null, normal = null, bristles = [];
     const fit = () => { const w = body.offsetWidth, h = body.offsetHeight; if (paint.width !== w || paint.height !== h) { paint.width = w; paint.height = h; last = null; } };
     const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
-    const loadBrush = () => { bristles = Array.from({ length: 70 }, (_, i, a) => { const o = (i + 0.5) / a.length - 0.5; return { off: o, w: 4 + Math.random() * 0.8, edge: Math.abs(o) > 0.46 }; }); }; // brosse nette et homogène
+    const loadBrush = () => { bristles = Array.from({ length: 70 }, (_, i) => { const o = (i + 0.5) / 70 - 0.5; return { off: o, w: 4 + Math.random() * 0.8, edge: Math.abs(o) > 0.46 }; }); }; // brosse nette et homogène
     const BRUSH_W = 140;
     const step = (x0, y0, n0, x1, y1, n1, d) => {
       for (const b of bristles) {
