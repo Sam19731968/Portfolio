@@ -33,6 +33,7 @@ window.PVExplore = (() => {
     el.className = 'pv-explore';
     el.innerHTML = `<canvas></canvas>
       <button type="button" class="pv-explore__close" aria-label="Fermer">✕</button>
+      <div class="pv-explore__zoom"><button type="button" data-z="in" aria-label="Zoom avant">+</button><span class="pv-explore__level">100%</span><button type="button" data-z="out" aria-label="Zoom arrière">−</button></div>
       <p class="pv-explore__hint">Faites glisser pour explorer</p>`;
     document.body.appendChild(el);
     const canvas = el.querySelector('canvas');
@@ -75,7 +76,7 @@ window.PVExplore = (() => {
     }
 
     const tileW = w / nCols;
-    let dragV = { x: 0, y: 0 }, speed = 0, dpr, W, H, base, zoom, zoomT, fade = 0, off = { x: w / 2, y: h / 2 }, vel = { x: 0, y: 0 }, down = null, raf = 0, alive = true;
+    let userZ = 1, dragV = { x: 0, y: 0 }, speed = 0, dpr, W, H, base, zoom, zoomT, fade = 0, off = { x: w / 2, y: h / 2 }, vel = { x: 0, y: 0 }, down = null, raf = 0, alive = true;
     const resize = () => {
       dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
       canvas.width = W * dpr; canvas.height = H * dpr;
@@ -91,18 +92,33 @@ window.PVExplore = (() => {
       off.x -= dx / zoom; off.y -= dy / zoom; vel = { x: -dx / zoom, y: -dy / zoom };
     };
     const onUp = () => { if (!down) return; down = null; el.classList.remove('is-drag'); };
-    const onWheel = (e) => { e.preventDefault(); vel.x += e.deltaX / zoom * 0.25; vel.y += e.deltaY / zoom * 0.25; };
-    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    // zoom choisi par l'utilisateur : boutons + / −, pincement du trackpad (ctrl + molette), touches + / −
+    const level = el.querySelector('.pv-explore__level');
+    const setZoom = (z) => { userZ = Math.min(3, Math.max(0.4, z)); level.textContent = Math.round(userZ * 100) + '%'; };
+    setZoom(1);
+    const onWheel = (e) => {
+      e.preventDefault();
+      if (e.ctrlKey) { setZoom(userZ * Math.exp(-e.deltaY * 0.01)); return; }
+      vel.x += e.deltaX / zoom * 0.25; vel.y += e.deltaY / zoom * 0.25;
+    };
+    let gz = 1;
+    const onGStart = (e) => { e.preventDefault(); gz = userZ; };
+    const onGChange = (e) => { e.preventDefault(); setZoom(gz * e.scale); };   // Safari (pincement)
+    const onKey = (e) => { if (e.key === 'Escape') close(); else if (e.key === '+' || e.key === '=') setZoom(userZ * 1.25); else if (e.key === '-' || e.key === '_') setZoom(userZ / 1.25); };
     const close = () => {
       alive = false; el.classList.remove('is-open'); document.documentElement.classList.remove('explore-open');
       window.PV?.lenis?.start?.();
       canvas.removeEventListener('pointerdown', onDown); removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp);
       canvas.removeEventListener('wheel', onWheel); removeEventListener('keydown', onKey); removeEventListener('resize', resize);
       el.querySelector('.pv-explore__close').onclick = null;
+      el.removeEventListener('gesturestart', onGStart); el.removeEventListener('gesturechange', onGChange);
     };
     canvas.addEventListener('pointerdown', onDown); addEventListener('pointermove', onMove); addEventListener('pointerup', onUp);
     canvas.addEventListener('wheel', onWheel, { passive: false }); addEventListener('keydown', onKey); addEventListener('resize', resize);
     el.querySelector('.pv-explore__close').onclick = close;
+    el.querySelector('[data-z="in"]').onclick = () => setZoom(userZ * 1.25);
+    el.querySelector('[data-z="out"]').onclick = () => setZoom(userZ / 1.25);
+    el.addEventListener('gesturestart', onGStart); el.addEventListener('gesturechange', onGChange);
 
     const start = () => {
       el.classList.add('is-open'); document.documentElement.classList.add('explore-open');
@@ -114,7 +130,7 @@ window.PVExplore = (() => {
         // zoom lié à la vitesse : on recule quand ça bouge, on revient quand ça s'arrête
         const sp = Math.hypot(vel.x, vel.y) * zoom;                // vitesse en px écran / image
         speed += (sp - speed) * 0.12;
-        zoomT = base * Math.max(0.5, 1 - Math.min(speed / 40, 1) * 0.5);
+        zoomT = base * userZ * Math.max(0.5, 1 - Math.min(speed / 40, 1) * 0.5);
         zoom += (zoomT - zoom) * 0.07; fade += (1 - fade) * 0.1;
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.uniform1i(U.uTex, 0); gl.uniform2f(U.uRes, canvas.width, canvas.height); gl.uniform2f(U.uOff, off.x, off.y);

@@ -114,7 +114,7 @@
     });
 
     /* ---- Texte surligné : les lettres passent du gris au noir, précédées d'une tête de couleur ---- */
-    const HEAD = 26, SPEED = 75, HOLD = 1600, RESET = 700; // lettres de tête, lettres/s, pauses (ms)
+    const HEAD = 26, SPEED = 75, HOLD = 5000, RESET = 700; // lettres de tête, lettres/s, pauses (ms)
     $$('.pj [data-hl]').forEach((el) => {
       const chars = (w) => [...w].map((ch) => `<span class="c">${ch}</span>`).join('');
       el.innerHTML = el.textContent.trim().split(/(\s+)/).map((w) => {
