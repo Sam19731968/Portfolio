@@ -4,7 +4,9 @@
    ========================================================= */
 
 /* ---------- Logo  P — V  →  PAOLO VENDRAMINI au survol ---------- */
-.logo{align-items:center;display:flex;gap:.25lh}
+.logo{align-items:center;display:flex}
+.logo__mark{display:block;height:1.15em;width:.5em;flex:none;overflow:visible;transition:width 1s var(--ease-expo),opacity .5s ease,transform 1s var(--ease-expo);transform-origin:left center}
+.logo.is-hover .logo__mark{width:0;opacity:0;transform:scaleX(.2)}
 .logo__dash{background-color:#fff;display:inline-flex;height:.2lh;width:1.34lh;transform-origin:center;
   transition:width 1s var(--ease-expo)}
 .logo.is-hover .logo__dash{width:0}

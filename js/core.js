@@ -33,10 +33,9 @@
   sessionStorage.removeItem('pv-transition');
 
   const logoMarkup = () => {
-    const word = (first, rest) => `<div class="logo__word"><span class="logo__char__el">${first}</span><div class="logo__char__mask">${[...rest]
-      .map((c, i) => `<span class="logo__char__el" style="--index:${i}" data-index="${i}">${c}</span>`).join('')}</div></div>`;
-    return `<div class="logo fs-logo tt-u" aria-label="Logo Paolo Vendramini">
-      <div class="logo__char">${word('P', 'aolo')}</div><div class="logo__dash"></div><div class="logo__char">${word('V', 'endramini')}</div></div>`;
+    // logo : trois barres ; au survol elles s'effacent et SOHAN RADJA se déplie
+    const name = [...'Sohan Radja'].map((c, i) => `<span class="logo__char__el" style="--index:${i}" data-index="${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+    return `<div class="logo fs-logo tt-u" aria-label="Sohan Radja"><svg class="logo__mark" viewBox="0 -1 216 494" aria-hidden="true"><path fill="currentColor" d="M0 0A20.5 14 0 0 0 41 0V493H0ZM94 0A20.5 14 0 0 0 135 0V493H94ZM175 0A20.5 14 0 0 0 216 0V493H175Z"/></svg><div class="logo__char"><div class="logo__char__mask">${name}</div></div></div>`;
   };
   const activeHref = { home: 'index.html', about: 'about.html', contact: 'contact.html', work: 'index.html' }[page];
 
@@ -122,7 +121,7 @@
     return api;
   })();
 
-  /* ---------- Logo : P—V qui se déplie en PAOLO VENDRAMINI ---------- */
+  /* ---------- Logo : les barres laissent place à SOHAN RADJA ---------- */
   (() => {
     const logo = $('.header .logo');
     const masks = $$('.logo__char__mask', logo);
