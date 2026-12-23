@@ -144,7 +144,7 @@ window.PV_DATA = {
         { "cols": [1], "h": 74, "imgs": ["@img/buly-carrousel-eau.jpg"] },
         { "cols": [1], "h": 75, "imgs": ["@img/buly-carrousel-opiat.jpg"] },
         { "cols": [142, 54], "h": 94, "imgs": ["@img/buly-stories.jpg", "@img/buly-video.mp4"] },
-        { "cols": [1], "h": 150.1, "imgs": ["@img/buly-grille.jpg"], "explore": { "atlas": "img/buly-atlas.jpg", "w": 5104, "h": 2748 } }
+        { "cols": [1], "h": 150.1, "imgs": ["@img/buly-grille.jpg"], "explore": { "atlas": "img/buly-atlas.jpg?v=202612230653", "w": 5104, "h": 2748 } }
       ]
     },
     "nu3": {
@@ -188,7 +188,7 @@ window.PV_DATA = {
         { "cols": [65, 65, 86], "h": 65, "imgs": ["@img/neon-trophee-gris.jpg", "@img/neon-trophee-rouge.jpg", "@img/neon-kiosque-gris.jpg"] },
         { "stackR": true, "cols": [133, 86], "rows": [57, 63], "h": 128, "imgs": ["@img/neon-trophee.jpg", "@img/neon-kiosque.jpg", "@img/neon-kiosque-2.jpg"] },
         "text",
-        { "cols": [1], "h": 120, "imgs": ["@img/neon-billets.jpg"], "explore": { "atlas": "img/neon-atlas.jpg", "w": 4280, "h": 3656, "cols": 4 } },
+        { "cols": [1], "h": 120, "imgs": ["@img/neon-billets.jpg"], "explore": { "atlas": "img/neon-atlas.jpg?v=202612230653", "w": 4280, "h": 3656, "cols": 4 } },
         { "cols": [111, 109], "h": 77, "imgs": ["@img/neon-bracelet-duo.jpg", "@img/neon-bracelet-marron.jpg"] },
         { "cols": [80, 74, 54], "h": 57, "imgs": ["@img/neon-bracelet-bleu.jpg", "@img/neon-bracelet-vert.jpg", "@img/neon-bracelet-noir.jpg"] },
         { "cols": [115, 102], "h": 76, "imgs": ["@img/neon-bracelet-rose.jpg", "@img/neon-poignee.jpg"] },
