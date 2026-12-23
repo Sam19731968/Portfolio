@@ -111,3 +111,5 @@ html.explore-open,html.explore-open body{overflow:hidden}
 .pj-link{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;cursor:pointer;word-break:break-all}
 .pj-row--plain .pj-slot{background:none}
 .pj-row--plain .pj-slot img{object-fit:contain}
+.pv-explore.is-loading{background:#1e1e1e}
+.pv-explore.is-loading canvas{opacity:0}

@@ -8,6 +8,8 @@
    ========================================================= */
 window.PVExplore = (() => {
   let ui = null;
+  const cache = {};
+  const preload = (url) => { if (!cache[url]) { const i = new Image(); i.decoding = 'async'; i.src = url; cache[url] = i; } return cache[url]; };
 
   const VS = `#version 300 es
   in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
@@ -51,8 +53,8 @@ window.PVExplore = (() => {
     ui = ui || build();
     if (!ui) return;
     const { el, canvas, gl, U, tex } = ui;
-    const img = new Image();
-    img.onload = () => {
+    const img = preload(atlas);
+    const upload = () => {
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       gl.generateMipmap(gl.TEXTURE_2D);
@@ -60,9 +62,17 @@ window.PVExplore = (() => {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+      el.classList.remove('is-loading');
       start();
     };
-    img.src = atlas;
+    const hint = el.querySelector('.pv-explore__hint');
+    if (img.complete && img.naturalWidth) Promise.resolve().then(upload);   // après la fin de open() (variables prêtes)
+    else {
+      // l'image n'est pas encore là : on ouvre tout de suite avec un message de chargement
+      el.classList.add('is-open', 'is-loading'); document.documentElement.classList.add('explore-open');
+      hint.textContent = 'Chargement…';
+      img.addEventListener('load', () => { hint.textContent = 'Faites glisser pour explorer'; if (alive) upload(); }, { once: true });
+    }
 
     const tileW = w / nCols;
     let dragV = { x: 0, y: 0 }, speed = 0, dpr, W, H, base, zoom, zoomT, fade = 0, off = { x: w / 2, y: h / 2 }, vel = { x: 0, y: 0 }, down = null, raf = 0, alive = true;
@@ -116,5 +126,5 @@ window.PVExplore = (() => {
     };
   };
 
-  return { open };
+  return { open, preload };
 })();
